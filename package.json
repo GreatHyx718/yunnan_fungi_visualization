@@ -21,7 +21,9 @@
     "d3-zoom": "^3.0.1",
     "pinyin-pro": "^3.29.5",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "rough-notation": "^0.5.1",
+    "roughjs": "^4.6.6"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^5.1.0",
