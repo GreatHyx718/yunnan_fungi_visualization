@@ -346,9 +346,10 @@ body {
 }
 
 /* Poisonous Mushrooms page: centred flow chart with hover lists, map and heatmap below */
+/* Poisonous species: grows with the screen (was fixed at 900px), the canvas redraws at its size */
 .poison-flow {
   width: 100%;
-  max-width: 900px;
+  max-width: clamp(900px, 62vw, 1400px);
   margin: 1.5rem auto 2.5rem;
 }
 .flow-chart {
@@ -422,7 +423,7 @@ body {
   grid-template-columns: 1fr 1fr;
   gap: 2.5rem;
   width: 100%;
-  max-width: 900px;
+  max-width: clamp(900px, 62vw, 1400px);
   margin: 0 auto;
   align-items: start;
 }

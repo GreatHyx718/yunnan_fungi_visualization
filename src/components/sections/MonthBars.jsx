@@ -214,7 +214,7 @@ export default function MonthBars() {
       </div>
 
       <div className="story-stage month-stage">
-        <div className="month-chart month-chart--sketch">
+        <div className="month-chart month-chart--sketch chart-fit" style={{ "--ar": W / H, "--fit-reserve": "3.6rem" }}>
           <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Stacked bar chart of records per month">
             <text x={PAD.l - 6} y={28} className="sketch-title">
               Mushroom records per month

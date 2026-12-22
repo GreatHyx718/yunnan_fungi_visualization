@@ -143,7 +143,7 @@ export default function Treemaps() {
       </div>
 
       <div className="story-stage treemap-stage" ref={stageRef}>
-        <div className="treemap-chart">
+        <div className="treemap-chart chart-fit" style={{ "--ar": W / H, "--fit-reserve": "1.6rem" }}>
           <svg ref={chartRef} viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={`Treemap of families in ${MONTH_LABELS[activeIndex]}`}>
             {leaves.map((leaf) => {
               const item = leaf.data;

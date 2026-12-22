@@ -129,7 +129,7 @@ function AnnualTrendsChart({ isCumulative, tip, reveal = false }) {
     .y1(d => yScaleDeaths(d.deaths));
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={{ display: "block", maxWidth: "100%", width: 600, height: "auto", margin: "0 auto" }}>
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ display: "block", width: "100%", height: "auto" }}>
       <g transform={`translate(${margin.left},${margin.top})`}>
         {/* Grid lines */}
         {[0, 0.25, 0.5, 0.75, 1].map(t => (
@@ -297,7 +297,7 @@ function MonthlyCompareChart({ tip, rows }) {
   const linePoison = line().x((d) => x(d.m)).y((d) => y(d.poison));
 
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={{ display: "block", maxWidth: "100%", width: 600, height: "auto", margin: "0 auto" }}>
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ display: "block", width: "100%", height: "auto" }}>
       <g transform={`translate(${margin.left},${margin.top})`}>
         {y.ticks(5).map((t) => (
           <g key={t}>
@@ -444,7 +444,7 @@ export default function Poison() {
 
       <div className="story-stage">
         <div className="month-stage" style={{ height: '100%' }}>
-          <div className="month-chart">
+          <div className="month-chart chart-fit" style={{ "--ar": 720 / 460, "--fit-reserve": "0.5rem" }}>
             {/* the key makes the chart fade in again when switching between the CDC charts and the GBIF chart */}
             {activeIndex === 2 ? (
               <div key="gbif" className="chart-swap">

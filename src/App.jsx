@@ -41,40 +41,53 @@ function SeamBlur() {
   return <div ref={ref} className="seam-blur" aria-hidden="true" />;
 }
 
-// Offset (rem) of a big heading from the top of the sticky stage at the start of a section.
-const HEADING_OFFSET_REM = 3.95;
+// Text and chart line up in every story section:
+// 1. The chart starts at the height of the section heading. The heading's distance from the top
+//    of the text column is measured here and stored as --head-offset on the section; the stage
+//    uses it as its top padding. Text column and stage start at the same y (grid row), so the two
+//    tops match before, during and after the sticky part.
+// 2. When the sticky chart is released and scrolls away with the page, the text of the last block
+//    should sit at that same height. The block keeps its own height (so its vertical rule is
+//    unchanged); only the space below it is set. At release the stage bottom meets the column
+//    bottom, so the stage top is (column bottom - stage height).
+function alignStorySections() {
+  const narrow = window.innerWidth <= 900;
+  document.querySelectorAll(".story-section").forEach((section) => {
+    const col = section.querySelector(".story-col");
+    const stage = section.querySelector(".story-stage");
+    const heading = col?.querySelector("h2");
+    if (!col || !stage || !heading) return;
+    const offset = Math.max(0, heading.getBoundingClientRect().top - col.getBoundingClientRect().top);
+    section.style.setProperty("--head-offset", `${offset.toFixed(1)}px`);
 
-// When the sticky chart is released and scrolls up with the page, the last text block of a
-// story section should sit at the same height from the chart top as the big heading did at the
-// start. The block keeps its own height (so its vertical rule is unchanged); only the space
-// below it is set here: stage height - heading offset - block height.
-function alignLastBlock() {
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  document.querySelectorAll(".story-col--blocks").forEach((col) => {
+    if (!col.classList.contains("story-col--blocks")) return;
     const last = col.querySelector(".story-block:last-child");
-    const stage = col.parentElement?.querySelector(".story-stage");
-    if (!last || !stage) return;
-    if (window.innerWidth <= 900) {
+    const lastText = last?.firstElementChild;
+    if (!last || !lastText) return;
+    if (narrow) {
       last.style.marginBottom = "";
       return;
     }
-    const space = Math.max(0, stage.offsetHeight - HEADING_OFFSET_REM * rem - last.offsetHeight);
-    last.style.marginBottom = `${space}px`;
+    const margin = parseFloat(getComputedStyle(last).marginBottom) || 0;
+    const releasedStageTop = col.getBoundingClientRect().bottom - stage.offsetHeight;
+    const delta = lastText.getBoundingClientRect().top - releasedStageTop - offset;
+    last.style.marginBottom = `${Math.max(0, margin + delta).toFixed(1)}px`;
   });
 }
 
-function useAlignLastBlocks() {
+function useAlignStorySections() {
   useEffect(() => {
     let raf = 0;
     const run = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(alignLastBlock);
+      raf = requestAnimationFrame(alignStorySections);
     };
     run();
     const ro = new ResizeObserver(run);
-    document.querySelectorAll(".story-col--blocks, .story-stage").forEach((el) => ro.observe(el));
+    document.querySelectorAll(".story-col, .story-stage").forEach((el) => ro.observe(el));
     window.addEventListener("resize", run);
     window.addEventListener("load", run);
+    document.fonts?.ready.then(run);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -89,7 +102,7 @@ const Storyboard = ({ src, n }) => (
 );
 
 export default function App() {
-  useAlignLastBlocks();
+  useAlignStorySections();
   return (
     <>
       <Cover />

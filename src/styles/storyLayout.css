@@ -1,15 +1,28 @@
 /* Shared layout for the story sections: narrative text on the left (right-aligned, with a
    vertical rule), the chart on the right in a sticky stage. */
 .story-section {
+  /* height of the sticky chart stage */
+  --stage-h: max(84vh, 560px);
+  /* distance from the top of the text column to the top of its first heading. App.jsx measures it
+     and sets it on each section; the chart starts this far below the top of the stage, so the
+     chart top and the heading top line up. */
+  --head-offset: 3.35rem;
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
-  column-gap: 2.5rem;
+  /* the text column and the gap grow a little on wide screens, the chart takes the rest */
+  grid-template-columns: clamp(280px, 22vw, 400px) minmax(0, 1fr);
+  column-gap: clamp(2.5rem, 3vw, 4rem);
   align-items: start;
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 8vh 2rem;
+  padding: 8vh var(--page-pad);
   background: var(--bg-page);
+}
+/* Chart box that fills the stage width but never gets taller than the stage: --ar is the chart's
+   width / height, --fit-reserve the room kept for anything under it (legend, note). */
+.story-stage .chart-fit {
+  width: min(100%, calc((var(--stage-h) - var(--head-offset) - var(--fit-reserve, 0px)) * var(--ar)));
+  margin-inline: auto;
 }
 .story-col {
   padding: 0.4rem 1.6rem 0.6rem 0;
@@ -39,8 +52,7 @@
 .story-stage {
   position: sticky;
   top: 8vh;
-  height: 84vh;
-  min-height: 560px;
+  height: var(--stage-h);
   overflow: hidden;
 }
 .story-note {
@@ -54,6 +66,7 @@
 }
 @media (max-width: 900px) {
   .story-section {
+    --stage-h: 80vh;
     grid-template-columns: 1fr;
     row-gap: 1.5rem;
   }
@@ -65,7 +78,6 @@
   .story-stage {
     position: relative;
     top: 0;
-    height: 80vh;
   }
 }
 
@@ -112,15 +124,12 @@
   font-size: 0.8rem;
   line-height: 1.4;
 }
+/* chart starts at the height of the section heading (see --head-offset) */
 .treemap-stage {
-  display: flex;
-  align-items: center;
+  padding-top: var(--head-offset);
 }
 .treemap-chart {
   box-sizing: border-box;
-  width: 100%;
-  max-width: 760px;
-  margin: 0 auto;
   padding: 0.6rem;
   /* same background as the Family cards (.card); no border, no shadow, square corners */
   background: var(--bg-surface);

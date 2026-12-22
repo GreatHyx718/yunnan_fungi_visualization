@@ -104,7 +104,8 @@
 }
 .fn-focus {
   position: absolute;
-  top: 1rem;
+  /* in line with the section heading (see --head-offset in storyLayout.css) */
+  top: var(--head-offset, 1rem);
   left: 1.1rem;
   right: 1.1rem;
   display: flex;

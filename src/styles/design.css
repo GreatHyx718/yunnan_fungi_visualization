@@ -1,5 +1,13 @@
 /* Design system v4 tokens (云南菌菇数据可视化 · 设计系统规范) */
+/* Type grows a little on large screens: 16px up to ~1440px wide, 19px from ~2140px. Everything
+   sized in rem follows. */
+html {
+  font-size: clamp(16px, calc(10px + 0.42vw), 19px);
+}
 :root {
+  /* page width for the chapters: fills the screen up to 2200px, with side padding that grows */
+  --page-max: 2200px;
+  --page-pad: clamp(1.5rem, 4vw, 5rem);
   --grad-brand: linear-gradient(135deg, #344c3d 0%, #5a7a5c 35%, #8c9d83 70%, #ccd6be 100%);
   --grad-brand-btn: linear-gradient(135deg, #4a7a5c 0%, #6ba070 100%);
   --p-50: #f0f4f1;
@@ -57,15 +65,15 @@ body {
 
 /* ---------- layout ---------- */
 .step {
-  padding: 5rem 1.5rem 8vh;
+  padding: 5rem var(--page-pad) 8vh;
   background: var(--bg-page);
 }
 .step-inner {
-  max-width: 1160px;
+  max-width: var(--page-max);
   margin: 0 auto;
 }
 .step.wide .step-inner {
-  max-width: 1240px;
+  max-width: var(--page-max);
 }
 .step-head {
   margin-bottom: 1.4rem;
@@ -528,13 +536,15 @@ body {
   stroke: none;
 }
 /* the map and its note share one box: same left edge, same width */
+/* the map starts at the height of the section heading (see --head-offset in storyLayout.css) */
 .bubble-wrap {
   display: flex;
   flex-direction: column;
   width: fit-content;
   height: 100%;
   margin: 0 auto;
-  justify-content: center;
+  padding-top: var(--head-offset, 0px);
+  justify-content: flex-start;
 }
 .bubble-map {
   display: block;
@@ -1088,10 +1098,10 @@ tbody tr:hover {
   background: var(--bg-page);
 }
 
-/* Observations by month: chart centred in the story stage, no card */
+/* Observations by month (and Poisoning cases): the chart starts at the height of the section
+   heading (see --head-offset in storyLayout.css), no card */
 .month-stage {
-  display: flex;
-  align-items: center;
+  padding-top: var(--head-offset);
 }
 .month-chart {
   width: 100%;
