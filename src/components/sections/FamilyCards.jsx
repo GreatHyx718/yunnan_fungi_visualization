@@ -15,7 +15,6 @@ import schizophyllumImage from "../../images/schizophyllum-balanced裂褶菌 1.p
 import suillusImage from "../../images/suillus-brunneissimus-v2褐乳牛肝菌（荞面菌） 1.png";
 import thelephoraImage from "../../images/thelephora-ganbajun-bright干巴革菌（干巴菌） 1.png";
 import tricholomaImage from "../../images/tricholoma-matsutake-v2松口蘑（松茸） 1.png";
-import physalacriaceaeImage from "../../images/physalacriaceae-ramaria 1.png";
 import coprinusImage from "../../images/coprinus-comatus毛头鬼伞 1.png";
 
 const FAMILY_CARD_MONTHS = [6, 7, 8, 9, 10];
@@ -51,7 +50,8 @@ const MONTH_IMAGES = {
   ],
   10: [
     { family: "Agaricaceae", src: coprinusImage, size: "large" },
-    { family: "Physalacriaceae", src: physalacriaceaeImage, size: "medium" },
+    // placeholder: the old drawing showed Ramaria, which is not in this family; new art (wild Flammulina) to come
+    { family: "Physalacriaceae", src: null, size: "medium" },
     { family: "Lycoperdaceae", src: lycoperdaceaeImage, size: "medium" },
     { family: "Thelephoraceae", src: thelephoraImage, size: "small" },
     { family: "Schizophyllaceae", src: schizophyllumImage, size: "medium" },
@@ -194,7 +194,14 @@ function FamilyImageCollage({ month, activeFamily }) {
           className={`family-art__bubble family-art__bubble--${size}${activeFamily === family ? " is-current" : ""}`}
           key={family}
         >
-          <img src={src} alt="" />
+          {src ? (
+            <img src={src} alt="" />
+          ) : (
+            <span className="family-art__placeholder">
+              {family}
+              <small>drawing to come</small>
+            </span>
+          )}
         </div>
       ))}
     </div>

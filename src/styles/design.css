@@ -817,6 +817,24 @@ tbody tr:hover {
   height: 92%;
   object-fit: contain;
 }
+.family-art__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 86%;
+  height: 86%;
+  border: 1.5px dashed rgba(44, 44, 44, 0.35);
+  border-radius: 50%;
+  font-size: 0.6rem;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--text-2);
+}
+.family-art__placeholder small {
+  font-size: 0.55rem;
+  color: var(--text-3);
+}
 .family-art__bubble--large {
   width: min(100%, 190px);
   aspect-ratio: 1;
