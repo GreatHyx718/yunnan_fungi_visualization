@@ -14,7 +14,7 @@ import DotMap from "./components/sections/DotMap.jsx";
 import MonthBars from "./components/sections/MonthBars.jsx";
 import Treemaps from "./components/sections/Treemaps.jsx";
 import FamilyCards from "./components/sections/FamilyCards.jsx";
-import Hotspots from "./components/sections/Hotspots.jsx";
+import SeasonPath from "./components/sections/SeasonPath.jsx";
 import Amanita from "./components/sections/Amanita.jsx";
 import Poison from "./components/sections/Poison.jsx";
 import useInView from "./components/notebook/useInView.js";
@@ -125,8 +125,8 @@ export default function App() {
         <Storyboard src={storyboard5} n={5} />
         <FamilyCards />
         <Storyboard src={storyboard6} n={6} />
-        <Hotspots />
-        <Storyboard src={storyboard7} n={7} />
+        <SeasonPath />
+        <Storyboard src={storyboard7} n={7} fade />
         <Amanita />
         <Storyboard src={storyboard8} n={8} />
         <Poison />

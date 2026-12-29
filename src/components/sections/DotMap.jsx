@@ -13,7 +13,8 @@ import useInView from "../notebook/useInView.js";
 //   Scheme sample, section 09 ②); records at the same spot overlap into a darker spot.
 //   Each note lights up the prefectures it talks about (deeper paper colour, bold name) and puts
 //   its number beside them; dots elsewhere fade while the note is current.
-// The map, projection and dot positions are exported so chapter 6 can reuse the same map.
+// The map, projection, dot positions, base map and tooltip are exported so chapter 6
+// (SeasonPath.jsx) draws the same map.
 export const DOT_W = 640;
 export const DOT_H = 600;
 export const dotProjection = geoMercator().fitExtent(
@@ -109,10 +110,51 @@ const labels = prefectures.features.map((f) => {
   const [dx, dy] = LABEL_SHIFT[id] || [0, 0];
   return { id, x: cx + dx, y: cy + dy, name: prefName.get(id).en };
 });
-const VIEW = (() => {
+/** viewBox of the map: the province plus a small margin (map units). */
+export const DOT_VIEW = (() => {
   const [[x0, y0], [x1, y1]] = dotPath.bounds(prefectures);
   return [x0 - 8, y0 - 6, x1 - x0 + 16, y1 - y0 + 12];
 })();
+const VIEW = DOT_VIEW;
+/**
+ * The paper base map: thick province edge, prefecture fills and thin prefecture lines.
+ * `prefState(adcode)` gives each fill's state class ("on" | "past" | "off"); `children` are drawn
+ * between the fills and the lines (e.g. highlighted counties).
+ */
+export function PrefectureBase({ prefState = () => "off", children }) {
+  return (
+    <>
+      {/* outer border: thick lines under opaque fills, so only the province edge stays thick */}
+      {prefectures.features.map((f) => (
+        <path key={f.properties.adcode} d={dotPath(f)} className="nb-pref-edge" />
+      ))}
+      {prefectures.features.map((f) => (
+        <path key={f.properties.adcode} d={dotPath(f)} className={`nb-pref is-${prefState(f.properties.adcode)}`} />
+      ))}
+      {children}
+      <g className="nb-pref-lines">
+        {prefectures.features.map((f) => (
+          <path key={f.properties.adcode} d={dotPath(f)} />
+        ))}
+      </g>
+    </>
+  );
+}
+/** Tooltip content for one record: name, place, month and year, height. */
+export function dotTip(r) {
+  const place = `${toEnglishName(countyName.get(r.ct)?.name || "")}, ${prefName.get(r.pf)?.en}`;
+  const when = [r.m ? MONTH_ABBR[r.m - 1] : null, r.y].filter(Boolean).join(" ");
+  return (
+    <>
+      <strong>{r.sp || (r.ge ? `${r.ge} sp.` : r.fa)}</strong>
+      <div>{place}</div>
+      <div className="tip-sub">
+        {when}
+        {r.el != null ? ` · ${fmt(r.el)} m` : ""}
+      </div>
+    </>
+  );
+}
 const markerCircle = (seed) => toPaths(gen.circle(0, 0, 22, { roughness: 0.8, stroke: STROKE, strokeWidth: 1.3, seed }));
 const MARKER_PATHS = MARKERS.map((list, step) => list.map((_, k) => markerCircle(900 + step * 5 + k)));
 function MapMarker({ x, y, n, paths, state, scale }) {
@@ -167,37 +209,13 @@ function DotMapChart({ active, still, d, tip }) {
   const onMove = (e) => {
     const i = e.target.dataset?.i;
     if (i == null) return tip.hide();
-    const { r } = dots[+i];
-    const place = `${toEnglishName(countyName.get(r.ct)?.name || "")}, ${prefName.get(r.pf)?.en}`;
-    const when = [r.m ? MONTH_ABBR[r.m - 1] : null, r.y].filter(Boolean).join(" ");
-    tip.show(
-      e,
-      <>
-        <strong>{r.sp || (r.ge ? `${r.ge} sp.` : r.fa)}</strong>
-        <div>{place}</div>
-        <div className="tip-sub">
-          {when}
-          {r.el != null ? ` · ${fmt(r.el)} m` : ""}
-        </div>
-      </>,
-    );
+    tip.show(e, dotTip(dots[+i].r));
   };
   return (
     <figure ref={wrapRef} className={`nb-dotmap${still ? " is-still" : ""}`} style={{ "--ar": VIEW[2] / VIEW[3] }}>
       <div className="nb-dotmap__map">
         <svg viewBox={VIEW.join(" ")} className="nb-dotmap__svg" role="img" aria-label="Map of Yunnan with one dot per record; most records are in Xishuangbanna in the far south and in Lijiang and Diqing in the north-west">
-          {/* outer border: thick lines under opaque fills, so only the province edge stays thick */}
-          {prefectures.features.map((f) => (
-            <path key={f.properties.adcode} d={dotPath(f)} className="nb-pref-edge" />
-          ))}
-          {prefectures.features.map((f) => (
-            <path key={f.properties.adcode} d={dotPath(f)} className={`nb-pref is-${prefState(f.properties.adcode)}`} />
-          ))}
-          <g className="nb-pref-lines">
-            {prefectures.features.map((f) => (
-              <path key={f.properties.adcode} d={dotPath(f)} />
-            ))}
-          </g>
+          <PrefectureBase prefState={prefState} />
           <g className={`nb-dots${dropped ? " is-in" : ""}`} onMouseMove={onMove} onMouseLeave={tip.hide}>
             {dotLayer.map(([pf, circles]) => (
               <g key={pf} className={`nb-dotgroup${fadeOthers && !on.has(pf) ? " is-faded" : ""}`}>
@@ -236,7 +254,8 @@ function DotMapChart({ active, still, d, tip }) {
   );
 }
 // ---------------------------------------------------------------- chapter
-const Sketch = ({ children }) => (
+/** Dashed box where a landscape sketch will go (改版方案 2.9). */
+export const Sketch = ({ children }) => (
   <div className="nb-ph" aria-hidden="true">
     <span>sketch to come</span>
     {children}

@@ -330,6 +330,10 @@ body {
 .nb-note--aside {
   display: block;
 }
+/* positioned, so rough-notation's marks are placed relative to the note, not to the page */
+.nb-note__body {
+  position: relative;
+}
 .nb-note__body p {
   margin: 0 0 0.6rem;
 }
@@ -648,6 +652,207 @@ body {
 .nb-dotmap.is-still {
   width: 100%;
 }
+/* ---------- chapter 6: the season's path (SeasonPath.jsx) ----------
+   Same map as chapter 2, with a month timeline above it and a height strip below. --hr is the
+   height of timeline + map + strip as a share of the width, so the whole figure fits the screen. */
+.nb-season {
+  width: min(100%, calc((100vh - 13rem) / var(--hr)));
+}
+.nb-season__tl,
+.nb-season__strip {
+  container-type: inline-size;
+}
+.nb-season__tl svg,
+.nb-season__strip svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.nb-season__tl {
+  margin-bottom: 0.4rem;
+}
+.nb-tl text {
+  font-family: var(--font-hand);
+  font-size: 14px;
+  fill: var(--text-2);
+  transition: fill 0.4s ease;
+}
+.nb-tl.is-on text {
+  fill: var(--ink-pencil);
+  font-weight: 700;
+}
+.nb-tl__past {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.nb-tl.is-past .nb-tl__past {
+  opacity: 0.7;
+}
+.nb-tl__marker {
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+/* the month's busiest county, and the counties of earlier months */
+.nb-county {
+  fill: transparent;
+  stroke: none;
+  transition: fill 0.6s ease;
+}
+.nb-county.is-past {
+  fill: var(--map-past);
+}
+.nb-county.is-on {
+  fill: var(--map-on);
+}
+.nb-county.is-past,
+.nb-county.is-on {
+  stroke: var(--ink-pencil);
+  stroke-opacity: 0.45;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+/* dots: this month's records dark, all others light */
+.nb-sgroup {
+  opacity: 0.5;
+  transition: opacity 0.5s ease;
+}
+.nb-sdot {
+  fill: #aba59a;
+  fill-opacity: 0.7;
+  transition: fill 0.5s ease;
+}
+.nb-sgroup.is-on {
+  opacity: 1;
+}
+.nb-sgroup.is-on .nb-sdot {
+  fill: var(--ink-pencil);
+  fill-opacity: 0.72;
+}
+.nb-sgroup.is-on.is-still .nb-sdot {
+  fill-opacity: 0.5;
+}
+/* the path: each piece is revealed by a mask drawn along it (pathLength 1) */
+.nb-route__line {
+  fill: none;
+  stroke: var(--route);
+  stroke-width: 2.2;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+}
+.nb-route__seg.is-back .nb-route__line {
+  stroke-width: 2;
+  stroke-dasharray: 0.1 4.6;
+  stroke-opacity: 0.75;
+}
+.nb-route__reveal {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1s ease;
+}
+.nb-route__reveal.is-drawn {
+  stroke-dashoffset: 0;
+}
+.nb-route__head {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.nb-route__seg.is-drawn .nb-route__head {
+  opacity: 1;
+  transition-delay: 0.6s;
+}
+.nb-route__seg.is-back .nb-route__head {
+  opacity: 0;
+}
+.nb-route__seg.is-back.is-drawn .nb-route__head {
+  opacity: 0.75;
+}
+/* stops: a dot on the busiest county and its label (month, county, records) */
+.nb-stop {
+  transition: opacity 0.6s ease;
+}
+.nb-stop.is-future {
+  opacity: 0;
+}
+.nb-stop.is-past {
+  opacity: 0.6;
+}
+.nb-stop__dot {
+  stroke: var(--map-fill);
+  stroke-width: 1.5;
+  transition: opacity 0.6s ease;
+}
+.nb-stop__dot.is-future {
+  opacity: 0;
+}
+.nb-stop__label {
+  font-family: var(--font-hand);
+  font-size: 13px;
+  fill: var(--ink-pencil);
+  paint-order: stroke;
+  stroke: var(--map-fill);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.nb-stop__m {
+  font-weight: 700;
+}
+@container (max-width: 540px) {
+  .nb-stop__label {
+    font-size: 16px;
+  }
+}
+@container (max-width: 440px) {
+  .nb-stop__label {
+    font-size: 20px;
+    stroke-width: 4px;
+  }
+}
+/* height strip under the map */
+.nb-season__strip {
+  margin-top: 0.6rem;
+  padding-top: 0.4rem;
+  border-top: 1.5px dashed rgba(61, 58, 53, 0.3);
+}
+.nb-season__strip-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: var(--text-2);
+}
+.nb-sbar {
+  transition: opacity 0.5s ease;
+}
+.nb-sbar.is-future {
+  opacity: 0.25;
+}
+.nb-sbar text {
+  font-family: var(--font-hand);
+  font-size: 14px;
+}
+.nb-sbar__v {
+  fill: var(--ink-pencil);
+  transition: opacity 0.4s ease;
+}
+.nb-sbar.is-future .nb-sbar__v {
+  opacity: 0;
+}
+.nb-sbar.is-on .nb-sbar__v,
+.nb-sbar.is-on .nb-sbar__m {
+  font-weight: 700;
+}
+.nb-sbar__m {
+  fill: var(--text-2);
+}
+@container (max-width: 440px) {
+  .nb-tl text,
+  .nb-sbar text {
+    font-size: 21px;
+  }
+}
 /* storyboard that fades in as it comes up from the bottom of the screen (App.jsx `fade`) */
 .storyboard.sb-fade {
   opacity: 0;
@@ -668,7 +873,9 @@ body {
   .nb-sketch .sk-fade,
   .nb-sketch .sk-reveal,
   .nb-col__list,
-  .nb-dot {
+  .nb-dot,
+  .nb-route__reveal,
+  .nb-tl__marker {
     transition: none;
   }
 }

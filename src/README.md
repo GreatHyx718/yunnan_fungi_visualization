@@ -17,7 +17,7 @@ src/
 │   │   ├── Treemaps.jsx       # 04. 6-9 月矩形树图（每月一张）
 │   │   ├── Top5.jsx           # 05. 每月 top5 科排名表
 │   │   ├── FamilyCards.jsx    # 06. 科名片墙（滚动切换）
-│   │   ├── Hotspots.jsx       # 07. 高发地区县级地图与出菇日历
+│   │   ├── SeasonPath.jsx     # 07. 菌季路线：逐月点密度地图与海拔条
 │   │   ├── Amanita.jsx        # 08. 鹅膏属符号地图、热力图、属对比
 │   │   └── Poison.jsx         # 09. CDC 中毒数据（人数、死亡、起数）
 │

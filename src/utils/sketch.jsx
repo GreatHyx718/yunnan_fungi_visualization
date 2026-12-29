@@ -144,18 +144,50 @@ export const reducedMotion = () =>
 export function Mark({ show, type = "highlight", color = "rgba(212, 167, 106, 0.45)", strokeWidth, padding, children }) {
   const ref = useRef(null);
   const ann = useRef(null);
+  const showRef = useRef(show);
+  showRef.current = show;
   useEffect(() => {
-    ann.current = annotate(ref.current, {
-      type,
-      color,
-      strokeWidth,
-      padding,
-      multiline: true,
-      iterations: type === "highlight" ? 1 : 2,
-      animate: !reducedMotion(),
-      animationDuration: 700,
+    const el = ref.current;
+    const make = (animate) =>
+      annotate(el, {
+        type,
+        color,
+        strokeWidth,
+        padding,
+        multiline: true,
+        iterations: type === "highlight" ? 1 : 2,
+        animate: animate && !reducedMotion(),
+        animationDuration: 700,
+      });
+    ann.current = make(true);
+    // rough-notation keeps the line boxes it measured and only re-measures on window resize, so a
+    // mark drawn before the web fonts arrive (or before the paragraph re-wraps) sits on the old
+    // lines. Redraw it, without the animation, when the fonts load or the paragraph changes size.
+    let raf = 0;
+    const redraw = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        ann.current?.remove();
+        ann.current = make(false);
+        if (showRef.current) ann.current.show();
+      });
+    };
+    let alive = true;
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => alive && redraw());
+    const block = el.parentElement?.closest("p, li, div") || el.parentElement;
+    let size = null;
+    const ro = new ResizeObserver(([e]) => {
+      const next = `${e.contentRect.width}x${e.contentRect.height}`;
+      if (size !== null && next !== size) redraw();
+      size = next;
     });
-    return () => ann.current?.remove();
+    if (block) ro.observe(block);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      ann.current?.remove();
+    };
   }, [type, color, strokeWidth, padding]);
   useEffect(() => {
     if (!ann.current) return;
