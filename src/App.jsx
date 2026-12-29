@@ -13,7 +13,7 @@ import Sunburst from "./components/sections/HierarchyNetwork.jsx";
 import DotMap from "./components/sections/DotMap.jsx";
 import MonthBars from "./components/sections/MonthBars.jsx";
 import Treemaps from "./components/sections/Treemaps.jsx";
-import FamilyCards from "./components/sections/FamilyCards.jsx";
+import EdibleSpread from "./components/sections/EdibleSpread.jsx";
 import SeasonPath from "./components/sections/SeasonPath.jsx";
 import Amanita from "./components/sections/Amanita.jsx";
 import Poison from "./components/sections/Poison.jsx";
@@ -123,8 +123,8 @@ export default function App() {
         <Storyboard src={storyboard4} n={4} />
         <Treemaps />
         <Storyboard src={storyboard5} n={5} />
-        <FamilyCards />
-        <Storyboard src={storyboard6} n={6} />
+        <EdibleSpread />
+        <Storyboard src={storyboard6} n={6} fade />
         <SeasonPath />
         <Storyboard src={storyboard7} n={7} fade />
         <Amanita />

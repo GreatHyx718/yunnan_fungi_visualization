@@ -853,6 +853,996 @@ body {
     font-size: 21px;
   }
 }
+/* ---------- chapter 5: notebook spread, one month per page (EdibleSpread.jsx) ----------
+   Album H0046-01 #39 mirrored into a spread (A3), sketches on torn paper (B1: W1112-2 #2,
+   W1028 #24, W1028 #4), tape (B3), clip (B4: H0046-05 #16), month tabs (B5: H0046-01 #23) and
+   the archive card on dot paper (A5: H0032 #7). Inside the book everything is sized in book units:
+   --u is 1/2000 of the book width, so the spread scales as one piece. */
+.c5 {
+  --c5-accent: #6b5444;
+  /* blue pen: everything the reader can operate (not one of the data colours) */
+  --c5-hint: #2f6fd6;
+  /* the book (plus its tabs) fits the screen width and leaves a little paper above and below */
+  --c5-w: min(calc((100vw - 2 * var(--page-pad)) * 0.94), calc((100vh - 12vh) * 2000 / 1320), 1700px);
+  padding: 11vh 0 6vh;
+}
+.c5-head {
+  box-sizing: border-box;
+  max-width: none;
+  width: var(--c5-w);
+  padding: 0;
+}
+.c5-lede {
+  max-width: 40rem;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink-pencil);
+}
+.c5-scroll {
+  position: relative;
+}
+.c5-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+}
+.c5-spread {
+  width: var(--c5-w);
+  container-type: inline-size;
+}
+.c5-book {
+  --u: calc(100cqw / 2000);
+  position: relative;
+  aspect-ratio: 2000 / 1320;
+  perspective: calc(7000 * var(--u));
+  font-family: var(--font-hand);
+  color: var(--ink-pencil);
+}
+/* the book image has 60 units of margin on every side for its baked-in shadow */
+.c5-book__img {
+  position: absolute;
+  left: calc(-60 * var(--u));
+  top: calc(-60 * var(--u));
+  width: calc(2120 * var(--u));
+  height: calc(1440 * var(--u));
+  pointer-events: none;
+  user-select: none;
+}
+.c5-half {
+  position: absolute;
+  top: 0;
+  width: calc(1000 * var(--u));
+  height: 100%;
+}
+.c5-half--right {
+  left: calc(1000 * var(--u));
+}
+.c5-half.is-fade {
+  animation: c5-fade 0.4s ease;
+}
+@keyframes c5-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* left page */
+.c5-left {
+  position: absolute;
+  inset: 0;
+}
+.c5-left__month {
+  position: absolute;
+  left: calc(108 * var(--u));
+  top: calc(44 * var(--u));
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: calc(86 * var(--u));
+  font-weight: 400;
+  line-height: 1;
+  color: var(--c5-accent);
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.c5-left__sub {
+  position: absolute;
+  left: calc(112 * var(--u));
+  top: calc(138 * var(--u));
+  margin: 0;
+  font-size: calc(30 * var(--u));
+  color: #6a6a6a;
+}
+.c5-left__note {
+  position: absolute;
+  left: calc(112 * var(--u));
+  top: calc(1112 * var(--u));
+  width: calc(790 * var(--u));
+  margin: 0;
+  font-size: calc(30 * var(--u));
+  line-height: calc(44 * var(--u));
+}
+/* highlighter stroke (a rough.js shape as background, one per line of text) */
+.c5-hl {
+  background: var(--c5-hl) 0 60% / 100% 72% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  -webkit-text-stroke: 0.25px currentColor;
+}
+/* one sketch: torn paper, the drawing, tape, and its label below */
+.c5-sk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(250 * var(--u));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)));
+}
+.c5-sk:not(.is-on):hover .c5-sk__paper {
+  opacity: 0.85;
+}
+.c5-sk:focus-visible {
+  outline: 2px solid var(--c5-accent);
+  outline-offset: 4px;
+}
+.c5-sk__paper {
+  position: relative;
+  display: block;
+  width: calc(250 * var(--u));
+  height: calc(300 * var(--u));
+  opacity: 0.62;
+  transform: rotate(calc(var(--r) * 1deg));
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+.c5-sk.is-on .c5-sk__paper {
+  opacity: 1;
+  transform: translateY(calc(-6 * var(--u)));
+}
+.c5-sk__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 calc(4 * var(--u)) calc(5 * var(--u)) rgba(40, 25, 10, 0.25));
+  transition: filter 0.3s ease;
+}
+.c5-sk.is-on .c5-sk__bg {
+  filter: drop-shadow(0 calc(10 * var(--u)) calc(11 * var(--u)) rgba(40, 25, 10, 0.25));
+}
+.c5-sk__art {
+  position: absolute;
+  left: calc(38 * var(--u));
+  top: calc(44 * var(--u));
+  width: calc(174 * var(--u));
+  height: calc(220 * var(--u));
+  object-fit: contain;
+}
+.c5-sk__tape {
+  position: absolute;
+  left: 50%;
+  top: calc(-22 * var(--u));
+  width: calc(140 * var(--u));
+  height: calc(44 * var(--u));
+  transform: translateX(-50%);
+}
+.c5-sk:nth-of-type(even) .c5-sk__tape {
+  transform: translateX(-50%) rotate(3deg);
+}
+.c5-sk__label {
+  display: block;
+  margin-top: calc(14 * var(--u));
+  padding-left: calc(6 * var(--u));
+  line-height: 1.15;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+.c5-sk.is-on .c5-sk__label {
+  opacity: 1;
+}
+.c5-sk__label b {
+  display: block;
+  font-size: calc(36 * var(--u));
+  font-weight: 400;
+}
+.c5-sk.is-on .c5-sk__label b {
+  -webkit-text-stroke: 0.5px currentColor;
+}
+.c5-sk__label small {
+  display: block;
+  font-size: calc(28 * var(--u));
+  color: #6a6a6a;
+}
+/* first time in the top 5 this season: a round sticker on the paper's corner */
+.c5-new {
+  position: absolute;
+  right: calc(-16 * var(--u));
+  bottom: calc(-14 * var(--u));
+  display: grid;
+  place-items: center;
+  width: calc(66 * var(--u));
+  height: calc(66 * var(--u));
+  border: 1.5px solid var(--c5-accent);
+  border-radius: 50%;
+  background: #f4ecdc;
+  font-size: calc(25 * var(--u));
+  color: var(--c5-accent);
+  transform: rotate(-12deg);
+  box-shadow: 0 1px 2px rgba(40, 25, 10, 0.25);
+}
+/* drawing still to come: a dashed frame with the species name */
+.c5-ph {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  border: 1.5px dashed rgba(61, 58, 53, 0.4);
+  border-radius: calc(8 * var(--u));
+  padding: calc(12 * var(--u));
+  font-size: calc(22 * var(--u));
+  line-height: 1.2;
+  color: var(--text-2);
+  text-align: center;
+}
+.c5-ph span {
+  font-size: calc(20 * var(--u));
+  color: var(--text-3);
+}
+.c5-sk__ph {
+  position: absolute;
+  left: calc(40 * var(--u));
+  top: calc(50 * var(--u));
+  width: calc(170 * var(--u));
+  height: calc(200 * var(--u));
+}
+.c5-clip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: calc(36 * var(--u));
+  height: auto;
+  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) rotate(4.6deg);
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.2, 1);
+  filter: drop-shadow(0 calc(3 * var(--u)) calc(3 * var(--u)) rgba(0, 0, 0, 0.25));
+  pointer-events: none;
+}
+/* right page: the month's cards in one place */
+.c5-right {
+  position: absolute;
+  inset: 0;
+}
+.c5-slot {
+  position: absolute;
+  left: calc(76 * var(--u));
+  top: calc(100 * var(--u));
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease;
+}
+.c5-slot.is-next {
+  opacity: 0;
+  pointer-events: none;
+}
+.c5-slot.is-next.is-peek {
+  opacity: 1;
+}
+/* peeled off to the side it was dragged to (--gd: 1 right, -1 left), fading out */
+.c5-slot.is-gone {
+  opacity: 0;
+  transform: translate(calc(var(--gd, 1) * 150 * var(--u)), calc(-40 * var(--u))) rotate(calc(var(--gd, 1) * 7deg));
+  pointer-events: none;
+}
+/* the current card can be clicked or dragged: on hover it lifts and a soft light rim appears */
+.c5-slot.is-live {
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.c5-slot.is-live.is-drag {
+  cursor: grabbing;
+  transition: none;
+}
+.c5-slot.is-live:focus-visible {
+  outline: none;
+}
+.c5-slot .c5-card {
+  transition:
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+.c5-slot.is-live:hover .c5-card,
+.c5-slot.is-live:focus-visible .c5-card,
+.c5-slot.is-drag .c5-card {
+  box-shadow: 0 calc(12 * var(--u)) calc(24 * var(--u)) rgba(40, 25, 10, 0.3);
+}
+.c5-right.is-hinting .c5-slot.is-live .c5-card {
+  box-shadow:
+    0 0 0 calc(10 * var(--u)) rgba(47, 111, 214, 0.1),
+    0 calc(12 * var(--u)) calc(24 * var(--u)) rgba(40, 25, 10, 0.3);
+}
+.c5-slot.is-live:hover .c5-card,
+.c5-slot.is-live:focus-visible .c5-card,
+.c5-slot.is-drag .c5-card {
+  transform: translateY(calc(-4 * var(--u)));
+}
+/* blue pen loop round the card: pulsing while the first hint is on; afterwards only as the
+   keyboard focus mark (mouse hover just lifts the card) */
+.c5-ring {
+  position: absolute;
+  left: calc(-24 * var(--u));
+  top: calc(-24 * var(--u));
+  z-index: 1;
+  width: calc(870 * var(--u));
+  height: calc(1198 * var(--u));
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.c5-slot.is-live:focus-visible .c5-ring {
+  opacity: 1;
+}
+.c5-right.is-hinting .c5-ring {
+  opacity: 1;
+  animation: c5-pulse 1.6s ease-in-out infinite;
+}
+@keyframes c5-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.c5-card__next {
+  margin-right: auto;
+  color: var(--c5-hint);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.c5-slot.is-live:hover .c5-card__next,
+.c5-slot.is-live:focus-visible .c5-card__next,
+.c5-mcard .c5-card__next {
+  opacity: 1;
+}
+/* archive card */
+.c5-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: calc(822 * var(--u));
+  height: calc(1150 * var(--u));
+  padding: calc(40 * var(--u)) calc(44 * var(--u)) calc(30 * var(--u));
+  background: url("../images/card-h0032-7.webp") 0 0 / 100% 100%;
+  box-shadow: 0 calc(7 * var(--u)) calc(16 * var(--u)) rgba(40, 25, 10, 0.28);
+  font-family: var(--font-hand);
+  color: var(--ink-pencil);
+}
+.c5-card p {
+  margin: 0;
+}
+.c5-card__tape {
+  position: absolute;
+  left: 50%;
+  top: calc(-24 * var(--u));
+  width: calc(180 * var(--u));
+  height: calc(46 * var(--u));
+  transform: translateX(-50%) rotate(-1.5deg);
+}
+.c5-card__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: calc(20 * var(--u));
+}
+.c5-card__rank {
+  font-size: calc(34 * var(--u));
+  line-height: 1.2;
+  -webkit-text-stroke: 0.5px currentColor;
+}
+.c5-card__rank span {
+  color: var(--text-3);
+  -webkit-text-stroke: 0;
+}
+.c5-card__fam {
+  margin: calc(6 * var(--u)) 0 0;
+  font-family: var(--font-hand);
+  font-size: calc(62 * var(--u));
+  font-weight: 400;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.c5-card__en {
+  font-size: calc(30 * var(--u));
+  line-height: 1.25;
+  color: var(--text-3);
+}
+.c5-card__art {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: relative;
+  width: calc(200 * var(--u));
+  height: calc(230 * var(--u));
+  margin: 0;
+}
+.c5-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right top;
+}
+.c5-card__art .c5-ph {
+  height: 100%;
+}
+.c5-card__art figcaption {
+  position: absolute;
+  right: 0;
+  bottom: calc(-26 * var(--u));
+  font-size: calc(20 * var(--u));
+  white-space: nowrap;
+  color: var(--text-3);
+}
+.c5-tags {
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 * var(--u)) calc(12 * var(--u));
+  align-self: start;
+  margin: calc(16 * var(--u)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* pills drawn twice with a slight turn, like a pencil going round */
+.c5-tag {
+  position: relative;
+  padding: calc(1 * var(--u)) calc(16 * var(--u)) calc(3 * var(--u));
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-size: calc(25 * var(--u));
+  line-height: 1.35;
+  color: var(--text-2);
+}
+.c5-tag::after,
+.c5-stamp::after {
+  content: "";
+  position: absolute;
+  inset: -1px 1px 1px -1px;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  opacity: 0.45;
+  transform: rotate(-0.8deg);
+}
+.c5-tag--edible {
+  color: var(--sem-edible-ink);
+}
+.c5-tag--toxic {
+  color: var(--sem-edible-toxic-ink);
+}
+.c5-card__month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(16 * var(--u));
+  margin-top: calc(22 * var(--u));
+}
+.c5-card__n {
+  font-size: calc(31 * var(--u));
+  line-height: 1.3;
+}
+.c5-card__sp {
+  font-size: calc(27 * var(--u));
+  line-height: 1.3;
+  color: var(--text-2);
+}
+.c5-stamp {
+  position: relative;
+  flex: none;
+  max-width: 45%;
+  padding: calc(6 * var(--u)) calc(16 * var(--u));
+  border: 2px solid currentColor;
+  font-size: calc(25 * var(--u));
+  line-height: 1.25;
+  text-align: center;
+  color: var(--c5-accent);
+  transform: rotate(-3deg);
+}
+.c5-rule {
+  display: block;
+  width: 100%;
+  height: calc(8 * var(--u));
+  margin: calc(16 * var(--u)) 0 calc(12 * var(--u));
+  overflow: visible;
+}
+.c5-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.c5-three b {
+  display: block;
+  font-size: calc(54 * var(--u));
+  font-weight: 400;
+  line-height: 1.1;
+}
+.c5-three span {
+  font-size: calc(24 * var(--u));
+  color: #6a6a6a;
+}
+.c5-three .is-ed b {
+  color: var(--sem-edible-ink);
+}
+.c5-card .c5-cap {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  margin: calc(22 * var(--u)) 0 calc(6 * var(--u));
+  font-size: calc(25 * var(--u));
+  color: var(--text-3);
+}
+.c5-badge {
+  padding: 0 calc(14 * var(--u)) calc(2 * var(--u));
+  border: 1.5px solid #7d8ca3;
+  border-radius: 999px;
+  font-size: calc(22 * var(--u));
+  color: #4a5870;
+}
+.c5-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.c5-chart text {
+  font-family: var(--font-hand);
+  fill: var(--ink-pencil);
+}
+.c5-chart text.is-cur {
+  stroke: currentColor;
+  stroke-width: 0.6px;
+  paint-order: stroke;
+}
+.c5-chart text.is-faint {
+  fill: var(--text-3);
+}
+.c5-small {
+  font-size: calc(26 * var(--u));
+  color: var(--text-2);
+}
+.c5-prefs {
+  font-size: calc(30 * var(--u));
+  white-space: pre-wrap;
+}
+.c5-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: calc(22 * var(--u));
+  margin-top: auto;
+  font-size: calc(28 * var(--u));
+  color: var(--text-3);
+}
+.c5-dots {
+  width: calc(150 * var(--u));
+  height: auto;
+  overflow: visible;
+}
+/* first-visit hint (Coach): a fingertip taps the card, then drags it aside; the card nudges along */
+.c5-coach {
+  position: absolute;
+  left: calc(1560 * var(--u));
+  top: calc(905 * var(--u));
+  z-index: 4;
+  pointer-events: none;
+  animation: c5-fade 0.4s ease;
+}
+.c5-coach__hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  animation: c5-hand 4.4s ease-in-out infinite;
+  opacity: 0;
+}
+.c5-coach__dot,
+.c5-coach__ring {
+  position: absolute;
+  left: calc(-22 * var(--u));
+  top: calc(-22 * var(--u));
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+  border-radius: 50%;
+}
+.c5-coach__dot {
+  background: rgba(47, 111, 214, 0.75);
+  box-shadow:
+    0 0 0 calc(5 * var(--u)) rgba(255, 255, 255, 0.9),
+    0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(20, 40, 80, 0.3);
+  animation: c5-press 4.4s ease-in-out infinite;
+}
+.c5-coach__ring {
+  border: 3px solid var(--c5-hint);
+  animation: c5-ring 4.4s ease-out infinite;
+  opacity: 0;
+}
+/* dashed trail left behind by the drag */
+.c5-coach__trail {
+  position: absolute;
+  right: 0;
+  top: calc(-2 * var(--u));
+  width: calc(170 * var(--u));
+  height: 0;
+  border-top: 3px dashed rgba(47, 111, 214, 0.6);
+  transform-origin: right center;
+  animation: c5-trail 4.4s ease-in-out infinite;
+  transform: scaleX(0);
+}
+.c5-coach__label {
+  position: absolute;
+  left: calc(-436 * var(--u));
+  top: calc(312 * var(--u));
+  box-sizing: border-box;
+  width: calc(560 * var(--u));
+  margin: 0;
+  padding: calc(10 * var(--u)) calc(22 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(10 * var(--u));
+  background: var(--c5-hint);
+  box-shadow: 0 calc(4 * var(--u)) calc(12 * var(--u)) rgba(20, 40, 80, 0.3);
+  font-size: calc(30 * var(--u));
+  line-height: 1.3;
+  color: #fff;
+  transform: rotate(-1.5deg);
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.c5-coach__label small {
+  display: block;
+  font-size: calc(23 * var(--u));
+  color: rgba(255, 255, 255, 0.85);
+  -webkit-text-stroke: 0;
+}
+@keyframes c5-hand {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  6%,
+  32% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  58% {
+    opacity: 1;
+    transform: translateX(calc(-170 * var(--u)));
+  }
+  68%,
+  100% {
+    opacity: 0;
+    transform: translateX(calc(-190 * var(--u)));
+  }
+}
+@keyframes c5-press {
+  0%,
+  8%,
+  17%,
+  28% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(0.75);
+  }
+  33%,
+  58% {
+    transform: scale(0.82);
+  }
+  66%,
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes c5-ring {
+  0%,
+  11% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  13% {
+    opacity: 0.9;
+  }
+  28%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+/* the trail grows from the start point (right) as the hand moves left */
+@keyframes c5-trail {
+  0%,
+  32% {
+    transform: translateX(calc(170 * var(--u))) scaleX(0);
+  }
+  58% {
+    transform: translateX(calc(170 * var(--u))) scaleX(1);
+  }
+  68%,
+  100% {
+    transform: translateX(calc(170 * var(--u))) scaleX(1);
+    opacity: 0;
+  }
+}
+.c5-right.is-hinting .c5-slot.is-on .c5-card {
+  animation: c5-nudge 4.4s ease-in-out infinite;
+}
+@keyframes c5-nudge {
+  0%,
+  32% {
+    transform: none;
+  }
+  58% {
+    transform: translateX(calc(-36 * var(--u))) rotate(-1.2deg);
+  }
+  72%,
+  100% {
+    transform: none;
+  }
+}
+/* page edges to drag for the next / previous month; a soft light band shows on hover */
+.c5-edge {
+  position: absolute;
+  top: calc(26 * var(--u));
+  z-index: 6;
+  width: calc(64 * var(--u));
+  height: calc(1268 * var(--u));
+  cursor: grab;
+  touch-action: none;
+}
+.c5-edge:active {
+  cursor: grabbing;
+}
+.c5-edge--next {
+  left: calc(1878 * var(--u));
+}
+.c5-edge--prev {
+  left: calc(58 * var(--u));
+}
+.c5-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.c5-edge--next::before {
+  background: linear-gradient(to left, rgba(47, 111, 214, 0.22), rgba(47, 111, 214, 0));
+}
+.c5-edge--prev::before {
+  background: linear-gradient(to right, rgba(47, 111, 214, 0.22), rgba(47, 111, 214, 0));
+}
+.c5-edge:hover::before,
+.c5-edge:active::before {
+  opacity: 1;
+}
+.c5-edge.is-off {
+  pointer-events: none;
+  visibility: hidden;
+}
+/* month tabs, out of the page edge (right: this month and later; left: months already turned) */
+.c5-tab {
+  position: absolute;
+  top: calc(var(--y) * var(--u));
+  width: calc(110 * var(--u));
+  height: calc(198 * var(--u));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  filter: drop-shadow(1px 2px 3px rgba(30, 20, 10, 0.35));
+}
+.c5-tab--right {
+  left: calc(936 * var(--u));
+}
+.c5-tab--left {
+  left: calc(-46 * var(--u));
+}
+.c5-tabs .c5-tab--right {
+  left: calc(1936 * var(--u));
+}
+.c5-tab img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.c5-tab--left img {
+  transform: scaleX(-1);
+}
+.c5-tab span {
+  position: absolute;
+  top: 50%;
+  left: calc(64 * var(--u));
+  font-family: var(--font-hand);
+  font-size: calc(32 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c5-accent);
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.c5-tab--left span {
+  left: calc(46 * var(--u));
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+.c5-tab.is-on span {
+  color: #fff;
+  -webkit-text-stroke: 0.5px currentColor;
+}
+.c5-tab:focus-visible {
+  outline: 2px solid var(--c5-accent);
+  outline-offset: 2px;
+}
+/* the page being turned: right page paper on the front, the next left page on the back. It turns
+   around the spine as one stiff leaf (no curled corner), following the scroll (--f: 0 to 1). */
+.c5-leaf {
+  position: absolute;
+  left: calc(1000 * var(--u));
+  top: calc(26 * var(--u));
+  z-index: 5;
+  width: calc(942 * var(--u));
+  height: calc(1264 * var(--u));
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--f, 0) * -180deg));
+  pointer-events: none;
+}
+.c5-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: url("../images/spread-h0046-01-39.webp") no-repeat;
+  background-size: calc(2120 * var(--u)) calc(1440 * var(--u));
+}
+.c5-face--front {
+  background-position: calc(-1060 * var(--u)) calc(-86 * var(--u));
+}
+.c5-face--back {
+  transform: rotateY(180deg);
+  background-position: calc(-118 * var(--u)) calc(-86 * var(--u));
+}
+/* the content boxes use the same page coordinates as the halves of the book */
+.c5-face__content {
+  position: absolute;
+  top: calc(-26 * var(--u));
+  left: 0;
+  width: calc(1000 * var(--u));
+  height: calc(1320 * var(--u));
+}
+.c5-face--back .c5-face__content {
+  left: calc(-58 * var(--u));
+}
+/* the leaf darkens as it turns away from the light */
+.c5-face__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(40, 25, 10, 0.32), rgba(40, 25, 10, 0.06));
+  opacity: calc(var(--f, 0) * 1.6);
+}
+.c5-face--back .c5-face__shade {
+  background: linear-gradient(to left, rgba(40, 25, 10, 0.32), rgba(40, 25, 10, 0.06));
+  opacity: calc((1 - var(--f, 0)) * 1.6);
+}
+/* shadow of the lifted leaf on the page below it */
+.c5-cast {
+  position: absolute;
+  top: calc(26 * var(--u));
+  width: calc(942 * var(--u));
+  height: calc(1264 * var(--u));
+  pointer-events: none;
+}
+.c5-cast--right {
+  left: 0;
+  background: linear-gradient(to right, rgba(40, 25, 10, 0.35), rgba(40, 25, 10, 0) 70%);
+  opacity: var(--cast-r, 0);
+}
+.c5-cast--left {
+  right: 0;
+  background: linear-gradient(to left, rgba(40, 25, 10, 0.35), rgba(40, 25, 10, 0) 70%);
+  opacity: var(--cast-l, 0);
+}
+.c5-after {
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--page-pad);
+}
+/* narrow screens: month by month, the sketches in a row that scrolls sideways, then the card */
+.c5-mobile {
+  --u: 0.56px;
+  padding: 0 var(--page-pad);
+  font-family: var(--font-hand);
+  color: var(--ink-pencil);
+}
+.c5-mmonth {
+  margin-top: 3rem;
+}
+.c5-mmonth__title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--c5-accent);
+}
+.c5-mmonth__sub {
+  margin: 0.2rem 0 0;
+  font-size: 1rem;
+  color: #6a6a6a;
+}
+.c5-strip {
+  display: flex;
+  gap: 1rem;
+  margin: 0 calc(-1 * var(--page-pad));
+  padding: 1.6rem var(--page-pad) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--page-pad);
+}
+.c5-mobile .c5-sk {
+  position: relative;
+  flex: none;
+  transform: none;
+  scroll-snap-align: start;
+}
+.c5-mcard {
+  margin-top: 1.2rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+.c5-mcard.is-drag {
+  transition: none;
+}
+.c5-mcard:focus-visible {
+  outline: 2px solid var(--c5-accent);
+  outline-offset: 4px;
+}
+.c5-mcard__in {
+  animation: c5-fade 0.3s ease;
+}
+.c5-mobile .c5-card {
+  width: 100%;
+  height: auto;
+}
+.c5-mobile .c5-card__fam {
+  font-size: calc(50 * var(--u));
+}
+.c5-mobile .c5-card__art {
+  width: calc(150 * var(--u));
+  height: calc(180 * var(--u));
+}
+.c5-mobile .c5-card__foot {
+  margin-top: 1rem;
+}
+.c5-mmonth__note {
+  margin: 1.2rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .c5-head {
+    width: auto;
+    padding: 0 var(--page-pad);
+  }
+}
 /* storyboard that fades in as it comes up from the bottom of the screen (App.jsx `fade`) */
 .storyboard.sb-fade {
   opacity: 0;
@@ -875,7 +1865,19 @@ body {
   .nb-col__list,
   .nb-dot,
   .nb-route__reveal,
-  .nb-tl__marker {
+  .nb-tl__marker,
+  .c5-sk__paper,
+  .c5-sk__bg,
+  .c5-sk__label,
+  .c5-clip,
+  .c5-slot,
+  .c5-slot .c5-card,
+  .c5-mcard {
     transition: none;
+  }
+  .c5-mcard__in,
+  .c5-right.is-hinting .c5-ring,
+  .c5-right.is-hinting .c5-slot.is-on .c5-card {
+    animation: none;
   }
 }
