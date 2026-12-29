@@ -10,13 +10,14 @@ import storyboard6 from "./images/storyboard6.jpg";
 import storyboard7 from "./images/storyboard7.jpg";
 import storyboard8 from "./images/storyboard8.jpg";
 import Sunburst from "./components/sections/HierarchyNetwork.jsx";
-import BubbleMap from "./components/sections/BubbleMap.jsx";
+import DotMap from "./components/sections/DotMap.jsx";
 import MonthBars from "./components/sections/MonthBars.jsx";
 import Treemaps from "./components/sections/Treemaps.jsx";
 import FamilyCards from "./components/sections/FamilyCards.jsx";
 import Hotspots from "./components/sections/Hotspots.jsx";
 import Amanita from "./components/sections/Amanita.jsx";
 import Poison from "./components/sections/Poison.jsx";
+import useInView from "./components/notebook/useInView.js";
 
 // Blur band over the cover/storyboard seam: no blur at the top of the page, full blur after
 // the reader has scrolled about a third of a screen.
@@ -97,10 +98,14 @@ function useAlignStorySections() {
   }, []);
 }
 
-const Storyboard = ({ src, n }) => (
-  <img className="storyboard" src={src} alt={`Storyboard ${n}`} style={{ display: "block", width: "100%", height: "auto" }} />
-);
-
+// `fade`: the storyboard fades in once its top passes 90% of the screen height (and out again
+// when scrolling back up), so the next part of the story appears after a pinned chapter ends.
+function Storyboard({ src, n, fade = false }) {
+  const ref = useRef(null);
+  const seen = useInView(ref, 0.9);
+  const cls = fade ? `storyboard sb-fade${seen ? " is-in" : ""}` : "storyboard";
+  return <img ref={ref} className={cls} src={src} alt={`Storyboard ${n}`} style={{ display: "block", width: "100%", height: "auto" }} />;
+}
 export default function App() {
   useAlignStorySections();
   return (
@@ -112,8 +117,8 @@ export default function App() {
       <main>
         <Sunburst />
         <Storyboard src={storyboard2} n={2} />
-        <BubbleMap />
-        <Storyboard src={storyboard3} n={3} />
+        <DotMap />
+        <Storyboard src={storyboard3} n={3} fade />
         <MonthBars />
         <Storyboard src={storyboard4} n={4} />
         <Treemaps />

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { INK } from "../../utils/theme.js";
-import { RoughPaths, roughArrowPaths } from "../../utils/sketch.jsx";
-import "../../styles/notebook.css";
+import { RoughPaths, STROKE, gen, roughArrowPaths, toPaths } from "../../utils/sketch.jsx";
+import DataNote from "./DataNote.jsx";
+// styles: notebook.css, loaded once in main.jsx after design.css (importing it here would load it
+// earlier and let design.css override the page paper)
 
 // Notebook-style text for scrolling chapters (design doc 2.4). No cards: notes are written on
 // the page one after another as the reader scrolls.
@@ -11,11 +13,12 @@ import "../../styles/notebook.css";
 //   <ChartNotes>   做法 2  notes written straight onto a full-screen chart, each with an arrow;
 //                          earlier notes stay (faded), so the chapter ends as a finished page
 //
-// Both take `notes` and a `renderChart(active)` function. A note is
+// Both take `notes` and a `renderChart(active, { still })` function. A note is
 //   { id, content, anchor?, aside? }               (+ `at`, `width` for ChartNotes)
-// `anchor` names one or more chart elements carrying data-anchor="<name>"; `aside: true` styles
-// the note as a taped data note (数据说明) instead of a main note.
-// Below 900px wide both fall back to a plain layout: the chart, then the notes as a list.
+// `anchor` names one or more chart elements carrying data-anchor="<name>"; `aside: true` shows
+// the note as a taped data note (数据说明) instead of a numbered note.
+// Below 900px wide both fall back to a plain layout: the chart, then the notes as a list. The
+// chart is then drawn once with `still: true`, so it can show everything the notes talk about.
 
 const NARROW = 900;
 
@@ -130,22 +133,40 @@ function ArrowLayer({ arrows }) {
 }
 
 const stateOf = (i, active) => (i < active ? "past" : i === active ? "active" : "future");
-
-function NoteBody({ note, index, state }) {
+/** Note number in a hand-drawn circle; charts use the same number next to what the note is about. */
+export function NoteNumber({ n, className = "" }) {
+  const paths = useMemo(() => toPaths(gen.circle(14, 14, 23, { roughness: 0.8, stroke: STROKE, strokeWidth: 1.3, seed: 500 + n })), [n]);
   return (
-    <div className={`nb-note is-${state}${note.aside ? " nb-note--aside" : ""}`}>
-      {note.aside ? null : <span className="nb-note__n">{index + 1}</span>}
-      <div className="nb-note__body">{typeof note.content === "function" ? note.content(state === "active") : note.content}</div>
+    <span className={`nb-num ${className}`}>
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <RoughPaths paths={paths} stroke="currentColor" />
+      </svg>
+      <span>{n}</span>
+    </span>
+  );
+}
+function NoteBody({ note, index, state }) {
+  const content = typeof note.content === "function" ? note.content(state === "active") : note.content;
+  if (note.aside) {
+    return (
+      <div className={`nb-note nb-note--aside is-${state}`}>
+        <DataNote>{content}</DataNote>
+      </div>
+    );
+  }
+  return (
+    <div className={`nb-note is-${state}`}>
+      <NoteNumber n={index + 1} className="nb-note__n" />
+      <div className="nb-note__body">{content}</div>
     </div>
   );
 }
-
-/** Narrow screens: chart in its final state, then the notes as a numbered list. */
-function NarrowNotes({ notes, renderChart, header, className }) {
+/** Narrow screens: the chart drawn once (still), then the notes as a numbered list. */
+function NarrowNotes({ id, notes, renderChart, header, className }) {
   return (
-    <section className={`nb-narrow ${className || ""}`}>
+    <section id={id} className={`nb-narrow ${className || ""}`}>
       {header ? <div className="nb-header">{header}</div> : null}
-      <div className="nb-narrow__chart">{renderChart(notes.length - 1)}</div>
+      <div className="nb-narrow__chart">{renderChart(notes.length - 1, { still: true })}</div>
       <ol className="nb-narrow__list">
         {notes.map((n, i) => (
           <li key={n.id || i}>
@@ -161,9 +182,14 @@ function NarrowNotes({ notes, renderChart, header, className }) {
  * 做法 1 · notes column beside a sticky chart.
  * Props: notes, renderChart(active), header (chapter title, scrolls with the notes),
  * side ("left" | "right": side of the notes), stepVh (scroll length per note, in vh),
- * readingLine (where the current note stops, share of the screen height).
+ * readingLine (where the current note stops, share of the screen height),
+ * gapAbove (CSS length): the chart is centred in the sticky stage; with gapAbove the section is
+ * pulled up so that, before the stage sticks, the chart starts this far below what comes before
+ * (e.g. the chapter heading) instead of half an empty screen lower.
+ * The list gets --note-end (bottom of the current note, in px), so a background drawn on it can
+ * fade out below the note.
  */
-export function NotesColumn({ notes, renderChart, header, side = "left", stepVh = 70, readingLine = 0.4, className = "" }) {
+export function NotesColumn({ id, notes, renderChart, header, side = "left", stepVh = 70, readingLine = 0.4, gapAbove, className = "" }) {
   const narrow = useNarrow();
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
@@ -172,8 +198,9 @@ export function NotesColumn({ notes, renderChart, header, side = "left", stepVh 
   const active = useScrollStep(sectionRef, notes.length, !narrow);
   const tick = useSizeTick(stageRef);
   const [shift, setShift] = useState(0);
+  const [noteEnd, setNoteEnd] = useState(0);
+  const [chartTop, setChartTop] = useState(0);
   const [arrows, setArrows] = useState([]);
-
   useLayoutEffect(() => {
     if (narrow) return;
     const stage = stageRef.current;
@@ -184,6 +211,9 @@ export function NotesColumn({ notes, renderChart, header, side = "left", stepVh 
     const colTop = col.getBoundingClientRect().top - stage.getBoundingClientRect().top;
     const s = stage.clientHeight * readingLine - colTop - note.offsetTop;
     setShift(s);
+    setNoteEnd(note.offsetTop + note.offsetHeight);
+    const chart = stage.querySelector(".nb-chart > *");
+    if (chart) setChartTop(Math.round(chart.getBoundingClientRect().top - stage.getBoundingClientRect().top));
     // leader lines, from where the note will be once the list has moved
     const colLeft = col.getBoundingClientRect().left - stage.getBoundingClientRect().left;
     const box = {
@@ -199,15 +229,21 @@ export function NotesColumn({ notes, renderChart, header, side = "left", stepVh 
       const [from, to] = connect(box, r);
       list.push({ key: `${active}-${k}`, from, to, state: "active", seed: 700 + active * 7 + k, bend: side === "left" ? -0.12 : 0.12 });
     });
-    setArrows(list);
+    // keep the old (empty) array when there is nothing to draw, so the effect does not loop
+    setArrows((prev) => (prev.length === 0 && list.length === 0 ? prev : list));
   }, [active, narrow, tick, readingLine, notes, side]);
 
-  if (narrow) return <NarrowNotes notes={notes} renderChart={renderChart} header={header} className={className} />;
+  if (narrow) return <NarrowNotes id={id} notes={notes} renderChart={renderChart} header={header} className={className} />;
   return (
-    <section ref={sectionRef} className={`nb-scrolly ${className}`} style={{ height: `calc(${notes.length * stepVh}vh + 100vh)` }}>
+    <section
+      id={id}
+      ref={sectionRef}
+      className={`nb-scrolly ${className}`}
+      style={{ height: `calc(${notes.length * stepVh}vh + 100vh)`, marginTop: gapAbove ? `calc(${gapAbove} - ${chartTop}px)` : undefined }}
+    >
       <div ref={stageRef} className={`nb-stage nb-stage--column nb-stage--notes-${side}`}>
         <div ref={colRef} className="nb-col">
-          <div className="nb-col__list" style={{ transform: `translateY(${shift}px)` }}>
+          <div className="nb-col__list" style={{ transform: `translateY(${shift}px)`, "--note-end": `${noteEnd}px` }}>
             {header ? <div className="nb-header">{header}</div> : null}
             {notes.map((n, i) => (
               <div key={n.id || i} ref={(el) => (noteRefs.current[i] = el)} className="nb-col__item">
@@ -216,19 +252,18 @@ export function NotesColumn({ notes, renderChart, header, side = "left", stepVh 
             ))}
           </div>
         </div>
-        <div className="nb-chart">{renderChart(active)}</div>
+        <div className="nb-chart">{renderChart(active, { still: false })}</div>
         <ArrowLayer arrows={arrows} />
       </div>
     </section>
   );
 }
-
 /**
  * 做法 2 · notes written onto a full-screen chart.
  * Props: notes (each with `at: [x, y]`, the note's top-left corner as a share of the stage, and
  * optional `width`), renderChart(active), header (shown in the top-left corner), stepVh.
  */
-export function ChartNotes({ notes, renderChart, header, stepVh = 70, className = "" }) {
+export function ChartNotes({ id, notes, renderChart, header, stepVh = 70, className = "" }) {
   const narrow = useNarrow();
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
@@ -255,18 +290,18 @@ export function ChartNotes({ notes, renderChart, header, stepVh = 70, className 
         list.push({ i, key: `${i}-${k}`, from, to, seed: 800 + i * 7 + k, bend: (i + k) % 2 ? 0.15 : -0.15 });
       });
     });
-    setGeometry(list);
+    setGeometry((prev) => (prev.length === 0 && list.length === 0 ? prev : list));
   }, [notes]);
   useLayoutEffect(() => {
     if (!narrow) measure();
   }, [narrow, tick, measure]);
   const arrows = useMemo(() => geometry.map((g) => ({ ...g, state: stateOf(g.i, active) })), [geometry, active]);
 
-  if (narrow) return <NarrowNotes notes={notes} renderChart={renderChart} header={header} className={className} />;
+  if (narrow) return <NarrowNotes id={id} notes={notes} renderChart={renderChart} header={header} className={className} />;
   return (
-    <section ref={sectionRef} className={`nb-scrolly ${className}`} style={{ height: `calc(${notes.length * stepVh}vh + 100vh)` }}>
+    <section id={id} ref={sectionRef} className={`nb-scrolly ${className}`} style={{ height: `calc(${notes.length * stepVh}vh + 100vh)` }}>
       <div ref={stageRef} className="nb-stage nb-stage--overlay">
-        <div className="nb-chart">{renderChart(active)}</div>
+        <div className="nb-chart">{renderChart(active, { still: false })}</div>
         <ArrowLayer arrows={arrows} />
         {header ? <div className="nb-header nb-header--corner">{header}</div> : null}
         {notes.map((n, i) => (

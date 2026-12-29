@@ -101,7 +101,8 @@ body {
   font-size: 1.15rem;
   color: var(--text-3);
 }
-.nb-b h2 {
+.nb-b h2,
+.nb-a__head h2 {
   margin: 0 0 1.1rem;
   font-family: var(--font-title);
   font-size: clamp(2.7rem, 4.3vw, 3.8rem);
@@ -255,9 +256,419 @@ body {
   color: #4a463f;
 }
 
+/* ---------- notes (改版方案 2.4, Notes.jsx) ----------
+   The scrolling section is tall; inside it a 100vh stage sticks to the top of the screen. */
+.nb-scrolly {
+  position: relative;
+}
+.nb-stage {
+  position: sticky;
+  top: 0;
+  box-sizing: border-box;
+  height: 100vh;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+  overflow: hidden;
+}
+/* 做法 1: notes column + chart */
+.nb-stage--column {
+  display: grid;
+  grid-template-columns: minmax(17rem, 25rem) minmax(0, 1fr);
+  column-gap: clamp(2rem, 4vw, 5rem);
+}
+.nb-stage--notes-right {
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 25rem);
+}
+.nb-stage--notes-right .nb-col {
+  order: 2;
+}
+/* the list slides so the current note sits on the reading line; it fades out at both ends */
+.nb-col {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 9%, #000 88%, transparent 100%);
+}
+.nb-col__list {
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.nb-col__item {
+  margin-bottom: 2.6rem;
+}
+.nb-header {
+  margin-bottom: 2.4rem;
+}
+.nb-header h2 {
+  margin: 0.15rem 0 0;
+  text-wrap: balance;
+  font-family: var(--font-title);
+  font-size: clamp(2.3rem, 2.9vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-pencil);
+}
+/* one note: number in a hand-drawn circle, then the text. Read notes fade, unread ones are hidden. */
+.nb-note {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: 0.7rem;
+  align-items: start;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink-pencil);
+  transition: opacity 0.6s ease;
+}
+.nb-note.is-past {
+  opacity: 0.35;
+}
+.nb-note.is-future {
+  opacity: 0;
+}
+.nb-note--aside {
+  display: block;
+}
+.nb-note__body p {
+  margin: 0 0 0.6rem;
+}
+.nb-note__body > :last-child {
+  margin-bottom: 0;
+}
+.nb-num {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ink-pencil);
+}
+.nb-num svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.nb-note__n {
+  margin-top: -0.05rem;
+}
+.nb-chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+}
+.nb-arrows {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.nb-arrow {
+  transition: opacity 0.6s ease;
+}
+.nb-arrow.is-past {
+  opacity: 0.3;
+}
+.nb-arrow.is-future {
+  opacity: 0;
+}
+/* 做法 2: notes on a full-screen chart */
+.nb-header--corner {
+  position: absolute;
+  top: 8vh;
+  left: var(--page-pad);
+  max-width: 24rem;
+}
+.nb-float {
+  position: absolute;
+}
+/* narrow screens: header, chart, then the notes as a list */
+.nb-narrow {
+  padding: 9vh var(--page-pad) 10vh;
+}
+.nb-narrow__list {
+  display: grid;
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* place for an illustration that has not been drawn yet (改版方案 2.9) */
+.nb-ph {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 7.5rem;
+  margin-top: 0.9rem;
+  padding: 0.8rem 1rem;
+  border: 1.5px dashed rgba(61, 58, 53, 0.35);
+  border-radius: 6px;
+  background: rgba(170, 130, 70, 0.07);
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+.nb-ph span {
+  font-size: 0.9rem;
+  color: var(--text-3);
+}
+/* ---------- 版式 A, centred column ----------
+   Heading, notes and chart share one 60rem column (a little wider than chapter 3's 52rem, so
+   notes and map both have room), with chapter 3's top spacing. While the stage is pinned the
+   chart sits in the middle of the screen (NotesColumn gapAbove keeps it close to the heading
+   before that). */
+.nb-a {
+  padding: 11vh 0 4vh;
+}
+.nb-a__head {
+  max-width: calc(60rem + 2 * var(--page-pad));
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+.nb-a .nb-stage {
+  max-width: calc(60rem + 2 * var(--page-pad));
+}
+.nb-a .nb-stage--column {
+  grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+  column-gap: 3.5rem;
+}
+.nb-a .nb-narrow {
+  padding: 1.5rem var(--page-pad) 0;
+}
+/* notes on ruled notebook paper (A2: H0032 paper #9, src/images/lines-h0032-9.webp). The tile is
+   five ruled lines with the margin line, and is laid on the moving list, so text and lines move
+   together; every gap in the column is a whole number of lines, so the text stays on the lines. */
+@property --note-end {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 100000px;
+}
+.nb-a .nb-col__list {
+  position: relative;
+  --line: 1.8rem;
+  padding: calc(var(--line) * 2) 0 calc(var(--line) * 5);
+  transition:
+    transform 0.7s cubic-bezier(0.3, 0.7, 0.2, 1),
+    --note-end 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+/* the paper is drawn behind the notes (the list's transform makes it a stacking context, so
+   z-index -1 stays inside it) and fades out over three lines below the current note */
+.nb-a .nb-col__list::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/lines-h0032-9.webp") repeat-y;
+  background-size: calc(var(--line) * 5 * 1200 / 298) calc(var(--line) * 5);
+  /* margin line just left of the note numbers; ruled lines under the text baselines */
+  background-position: calc(-0.155 * var(--line) * 5 * 1200 / 298 + 0.35rem) calc(var(--line) * 2 + var(--line-shift, 0.12rem));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--note-end) + var(--line) * 0.8), transparent calc(var(--note-end) + var(--line) * 3.8));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--note-end) + var(--line) * 0.8), transparent calc(var(--note-end) + var(--line) * 3.8));
+}
+.nb-a .nb-col__item {
+  margin-bottom: var(--line);
+  padding-left: 0.9rem;
+}
+.nb-a .nb-note {
+  font-size: 1.2rem;
+  line-height: var(--line);
+}
+.nb-a .nb-note__body p {
+  margin: 0;
+}
+.nb-a .nb-col .nb-ph {
+  box-sizing: border-box;
+  height: calc(var(--line) * 3);
+  min-height: 0;
+  margin-top: var(--line);
+}
+/* ---------- chapter 2: dot map (DotMap.jsx) ----------
+   The map is multiplied onto the page, so its light fills keep the paper texture. Fills are
+   opaque: they cover the inner half of the thick border lines drawn under them, which leaves a
+   thick line only around the province. */
+.nb-dotmap {
+  --map-fill: #f6f0e6;
+  --map-past: #eddfc6;
+  --map-on: #e3cba3;
+  width: min(100%, calc((100vh - 12rem) * var(--ar)));
+  margin: 0;
+}
+.nb-dotmap__map {
+  position: relative;
+  container-type: inline-size;
+}
+.nb-dotmap__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  mix-blend-mode: multiply;
+}
+.nb-pref-edge {
+  fill: none;
+  stroke: var(--ink-pencil);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+.nb-pref {
+  fill: var(--map-fill);
+  transition: fill 0.6s ease;
+}
+.nb-pref.is-past {
+  fill: var(--map-past);
+}
+.nb-pref.is-on {
+  fill: var(--map-on);
+}
+.nb-pref-lines path {
+  fill: none;
+  stroke: var(--ink-pencil);
+  stroke-opacity: 0.4;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.nb-dotgroup {
+  transition: opacity 0.6s ease;
+}
+.nb-dotgroup.is-faded {
+  opacity: 0.28;
+}
+/* dots drop in from north to south (--d: each dot's delay) */
+.nb-dot {
+  opacity: 0;
+  transform: translateY(-14px);
+  transition:
+    opacity 0.35s ease var(--d),
+    transform 0.55s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d);
+}
+.nb-dots.is-in .nb-dot {
+  opacity: 1;
+  transform: none;
+}
+/* prefecture name and its record count, with a halo in the colour of the prefecture */
+.nb-place {
+  font-family: var(--font-hand);
+  font-size: 13px;
+  fill: var(--ink-pencil);
+  paint-order: stroke;
+  stroke: var(--map-fill);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.nb-place.is-past {
+  stroke: var(--map-past);
+}
+.nb-place.is-on {
+  stroke: var(--map-on);
+  font-weight: 700;
+}
+.nb-place__n {
+  fill: var(--text-2);
+}
+/* names are drawn in map units: on a smaller map they get larger units, so they stay readable */
+@container (max-width: 540px) {
+  .nb-place {
+    font-size: 16px;
+  }
+}
+@container (max-width: 440px) {
+  .nb-place {
+    font-size: 20px;
+    stroke-width: 4px;
+  }
+}
+.nb-mapnum {
+  color: var(--ink-pencil);
+  transition: opacity 0.6s ease;
+}
+.nb-mapnum.is-past {
+  opacity: 0.4;
+}
+.nb-mapnum.is-future {
+  opacity: 0;
+}
+.nb-mapnum__bg {
+  fill: var(--map-fill);
+}
+.nb-mapnum text {
+  font-family: var(--font-hand);
+  font-size: 14px;
+  fill: currentColor;
+}
+/* legend under the map, like the chapter 3 legends */
+.nb-maplegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.1rem;
+  margin-top: 0.7rem;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  color: var(--ink-pencil);
+}
+.nb-maplegend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nb-maplegend i {
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+/* narrower than the note text, so the tilted note and its shadow stay inside the column */
+.nb-datanote.nb-dotmap__datanote {
+  box-sizing: border-box;
+  width: calc(100% - 1.2rem);
+  margin: calc(var(--line, 1.8rem) * 1.2) 0 0.6rem 0.3rem;
+}
+.nb-dotmap figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+/* narrow screens: everything in the normal flow, under the map */
+.nb-dotmap.is-still {
+  width: 100%;
+}
+/* storyboard that fades in as it comes up from the bottom of the screen (App.jsx `fade`) */
+.storyboard.sb-fade {
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+.storyboard.sb-fade.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .storyboard.sb-fade {
+    transition: none;
+  }
   .nb-sketch .sk-fade,
-  .nb-sketch .sk-reveal {
+  .nb-sketch .sk-reveal,
+  .nb-col__list,
+  .nb-dot {
     transition: none;
   }
 }
