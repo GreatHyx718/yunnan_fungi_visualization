@@ -98,7 +98,7 @@ function useAlignStorySections() {
 }
 
 const Storyboard = ({ src, n }) => (
-  <img src={src} alt={`Storyboard ${n}`} style={{ display: "block", width: "100%", height: "auto" }} />
+  <img className="storyboard" src={src} alt={`Storyboard ${n}`} style={{ display: "block", width: "100%", height: "auto" }} />
 );
 
 export default function App() {

@@ -60,6 +60,31 @@ export const FAMILY_COLOR = {
 };
 export const OTHER_COLOR = "#bdbdb6";
 
+// ---------- Semantic colours (notebook design system) ----------
+// One fixed colour per meaning, used by every chart. Picked near colours sampled from the
+// illustrations (fly-agaric red in storyboard 7 ~#e1664c, bolete / ganba ochre ~#d8903d) and
+// tuned so the pairs stay apart for red-green colour blindness; each kind also has its own hatch
+// pattern (see HATCH in sketch.jsx), so colour is never the only cue.
+//   color: fills, hatching, marks      ink: text and outlines (contrast >= 4.5 on the page grey)
+export const SEM = {
+  edible: { color: "#36614A", ink: "#2B4E3B", label: "Edible" },
+  poisonous: { color: "#D9694A", ink: "#A8432B", label: "Poisonous" },
+  edibleToxic: { color: "#CF9A3A", ink: "#8A5F16", label: "Edible but reported poisonous" },
+  other: { color: "#ABA59A", ink: "#625D54", label: "Other" },
+};
+export const SEM_KINDS = ["edible", "poisonous", "edibleToxic", "other"];
+// pencil ink for hand-drawn outlines, axes and notes
+export const INK = "#3d3a35";
+// Sequential ramp for amounts (not a kind of mushroom, so it stays apart from the semantic
+// colours): straw -> sage -> sky blue -> cobalt. The highest step is the purest colour, so the
+// busiest cells stand out. `ink` is each fill darkened to 68% for the pencil outline.
+export const SHARE_RAMP = [
+  { color: "#ECE4B4", ink: "#a09b7a" },
+  { color: "#A9C48C", ink: "#73855f" },
+  { color: "#4FAADB", ink: "#367495" },
+  { color: "#1E56C2", ink: "#143a84" },
+];
+
 export const familyColor = (f) => FAMILY_COLOR[f] || OTHER_COLOR;
 
 export const MONTH_ABBR = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

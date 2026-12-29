@@ -1,0 +1,263 @@
+/* "Jun's field notebook" visual language, shared by the redesigned chapters
+   (改版方案 2.3, Design Scheme section 12).
+
+   Fonts (course project, not commercial):
+   - Scratch Meom (Kelly Reed): body text, notes and chart labels. Its letters are small for their
+     size, so size-adjust draws them 130% larger. It only has letters, digits and , . : ; ? ! ' —
+     any other symbol falls back to Patrick Hand glyph by glyph.
+   - Sader Time: headings and chart titles, subset to Latin (src/fonts/SaderTime-Regular.woff2). */
+@font-face {
+  font-family: "Scratch Meom";
+  src: url("../fonts/ScratchMeom-Regular.ttf") format("truetype");
+  font-display: swap;
+  size-adjust: 130%;
+}
+@font-face {
+  font-family: "Sader Time";
+  src: url("../fonts/SaderTime-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --font-hand: "Scratch Meom", "Patrick Hand", "Comic Sans MS", cursive;
+  --font-title: "Sader Time", "Patrick Hand", cursive;
+  /* semantic colours (palette option 1): fill / text and outlines */
+  --sem-edible: #36614a;
+  --sem-edible-ink: #2b4e3b;
+  --sem-poisonous: #d9694a;
+  --sem-poisonous-ink: #a8432b;
+  --sem-edible-toxic: #cf9a3a;
+  --sem-edible-toxic-ink: #8a5f16;
+  --sem-other: #aba59a;
+  --sem-other-ink: #625d54;
+  --ink-pencil: #3d3a35;
+  /* average colour of the page paper (A1, H0046-02 #37) */
+  --paper: #f5ece2;
+}
+
+/* ---------- page paper ----------
+   The whole page sits on one sheet of A1 paper, evenly lit and mirror-tiled so it repeats without
+   seams (src/images/paper-a1.jpg is 1200px, drawn at 600px for sharp texture on high-density
+   screens). Sections are transparent so the paper runs through; --bg-page (still used by a few
+   sticky masks) becomes the flat paper colour. */
+:root {
+  --bg-page: var(--paper);
+}
+body {
+  background: var(--paper) url("../images/paper-a1.jpg") repeat;
+  background-size: 600px 600px;
+}
+.step,
+.story-section,
+.site-foot,
+.site-foot-wrap {
+  background: transparent;
+}
+/* Storyboards are printed onto the same paper: their flat grey background (#f0f0f0) is lifted to
+   white (brightness 255/240), then multiplied with the page, so the paper texture shows through
+   and the drawings take on its warm tone. */
+.storyboard,
+.site-foot-art {
+  mix-blend-mode: multiply;
+  filter: brightness(1.0625);
+}
+
+/* The site sets -webkit-font-smoothing: antialiased on body (design.css). On macOS that turns off
+   the system's slight stroke thickening, which makes the thin title font look too light; titles
+   and marked text go back to the default rendering. Body text and chart labels keep the lighter
+   rendering. */
+.nb-page h2,
+.nb-sketch .t-title,
+.nb-page .sk-mark {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+/* titles get a thin outline of their own colour so the brush strokes read a little heavier */
+.nb-page h2 {
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.nb-sketch .t-title {
+  stroke: var(--ink-pencil);
+  stroke-width: 0.4px;
+  paint-order: stroke;
+}
+/* text under a highlight or underline is drawn slightly heavier than the rest of the paragraph */
+.nb-page .sk-mark {
+  -webkit-text-stroke: 0.25px currentColor;
+}
+/* ---------- 版式 B: one narrow column, small charts between paragraphs ----------
+   The column is as wide as the charts and centred on the page; text, charts, legends and notes
+   share the same left and right edges. */
+.nb-b {
+  padding: 11vh var(--page-pad) 13vh;
+}
+.nb-b__col {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+.nb-kicker {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--text-3);
+}
+.nb-b h2 {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-title);
+  font-size: clamp(2.7rem, 4.3vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-pencil);
+}
+.nb-b__col > p {
+  margin: 0 0 1.15rem;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink-pencil);
+}
+/* charts may be a little wider than the text column */
+.nb-fig {
+  margin: 2.6rem 0 2.8rem;
+}
+.nb-fig > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.nb-fig figcaption {
+  margin-top: 0.4rem;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+
+/* ---------- hand-drawn chart text ---------- */
+.nb-sketch text {
+  font-family: var(--font-hand);
+  fill: var(--ink-pencil);
+}
+.nb-sketch .t-title {
+  font-family: var(--font-title);
+  font-size: 38px;
+}
+/* chart subtitles: same size as the body text once the chart is scaled to the column */
+.nb-sketch .t-sub {
+  font-size: 20px;
+  fill: var(--text-2);
+}
+.nb-sketch .t-axis {
+  font-size: 16px;
+  fill: var(--text-3);
+}
+.nb-sketch .t-axis.is-on {
+  fill: var(--ink-pencil);
+}
+.nb-sketch .t-n {
+  font-size: 16px;
+  fill: var(--text-2);
+}
+.nb-sketch .t-note {
+  font-size: 17px;
+}
+.nb-sketch .t-small {
+  font-size: 15px;
+  fill: var(--text-3);
+}
+/* compact charts (narrow screens) are drawn on a half-width canvas: larger text in canvas units */
+.nb-sketch.is-compact .t-title {
+  font-size: 38px;
+}
+.nb-sketch.is-compact .t-sub {
+  font-size: 19px;
+}
+.nb-sketch.is-compact .t-axis,
+.nb-sketch.is-compact .t-small {
+  font-size: 16px;
+}
+.nb-sketch.is-compact .t-n,
+.nb-sketch.is-compact .t-note {
+  font-size: 18px;
+}
+.nb-sketch .is-edible {
+  fill: var(--sem-edible-ink);
+}
+.nb-sketch .sk-fade {
+  transition: opacity 0.6s ease;
+}
+.nb-sketch .sk-fade.is-off {
+  opacity: 0.32;
+}
+.nb-sketch .sk-reveal {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.nb-sketch .sk-reveal.on {
+  opacity: 1;
+}
+
+/* legend in the hand font */
+.nb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: var(--ink-pencil);
+}
+.nb-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.sketch-swatch {
+  display: inline-block;
+}
+
+/* ---------- data note (数据说明): note paper B2 (W1028 #24) held by tape B3 (W1028 #16) ----------
+   The note image is square with a torn top edge; sized to the box width, it always covers a box
+   that is wider than tall and keeps the torn edge on top. */
+.nb-datanote {
+  position: relative;
+  max-width: 30rem;
+  margin: 2rem 0 0;
+  padding: 1.5rem 1.4rem 1.1rem;
+  /* no background colour: the torn top edge is transparent and should show the page behind it */
+  background: url("../images/note-w1028-24.webp") top center / 100% auto no-repeat;
+  transform: rotate(var(--tilt, -1deg));
+  filter: drop-shadow(0 2px 3px rgba(60, 45, 25, 0.12)) drop-shadow(0 8px 14px rgba(60, 45, 25, 0.08));
+}
+.nb-datanote__tape {
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  width: 6.5rem;
+  height: auto;
+  transform: translateX(-50%) rotate(-4deg);
+  pointer-events: none;
+}
+.nb-datanote__label {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--ink-pencil);
+}
+.nb-datanote__body,
+.nb-datanote__body p {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #4a463f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-sketch .sk-fade,
+  .nb-sketch .sk-reveal {
+    transition: none;
+  }
+}

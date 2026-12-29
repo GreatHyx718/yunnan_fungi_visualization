@@ -1,6 +1,7 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import rough from "roughjs";
 import { annotate } from "rough-notation";
+import { INK, SEM, SEM_KINDS } from "./theme.js";
 
 // Hand-drawn ("field notebook") helpers shared by the sketch-style charts.
 //
@@ -50,7 +51,90 @@ export function RoughPaths({ paths, fill, stroke, className, dash }) {
   });
 }
 
-const reducedMotion = () =>
+// ---------- Semantic hatching ----------
+// Each semantic kind (theme.js SEM) has its own fill pattern, so the four kinds stay apart in
+// greyscale and for colour-blind readers:
+//   edible: single diagonal hatch      poisonous: cross-hatch
+//   edibleToxic: zigzag                other: sparse dashed hatch
+export const HATCH = {
+  edible: { fillStyle: "hachure", hachureAngle: -41, hachureGap: 4.4, fillWeight: 1.1 },
+  poisonous: { fillStyle: "cross-hatch", hachureAngle: -41, hachureGap: 4.6, fillWeight: 0.9 },
+  edibleToxic: { fillStyle: "zigzag", hachureAngle: -41, hachureGap: 5.2, fillWeight: 1 },
+  other: { fillStyle: "dashed", hachureAngle: 41, hachureGap: 5.6, fillWeight: 1, dashOffset: 4, dashGap: 3 },
+};
+// default hand-drawn feel for shapes: a slight wobble, corners kept in place
+export const ROUGH = { roughness: 0.9, bowing: 0.6, preserveVertices: true };
+
+/** Hatch fill + outline paths for a rectangle. Short shapes (< 3px) get no hatch, only the wash. */
+export function hatchedRectPaths(x, y, w, h, kind, seed, { outline = true, hatch = HATCH[kind] } = {}) {
+  return {
+    fill: h >= 3 && w >= 3 ? toPaths(gen.rectangle(x, y, w, h, { ...ROUGH, ...hatch, fill: FILL, stroke: "none", seed })) : [],
+    outline: outline && h > 0 && w > 0 ? toPaths(gen.rectangle(x, y, w, h, { ...ROUGH, stroke: STROKE, strokeWidth: 1.2, seed: seed + 1 })) : [],
+  };
+}
+
+/**
+ * Rectangle in the notebook style: a light wash of the kind's colour, its hatch pattern and a
+ * pencil outline. `color` / `ink` override the semantic colours (e.g. greys for muted bars).
+ */
+export function HatchedRect({ x, y, w, h, kind = "other", seed = 1, color, ink = INK, wash = 0.22, outline = true, className }) {
+  const paths = useMemo(() => hatchedRectPaths(x, y, w, h, kind, seed, { outline }), [x, y, w, h, kind, seed, outline]);
+  const c = color || SEM[kind].color;
+  return (
+    <g className={className}>
+      {wash ? <rect x={x} y={y} width={Math.max(0, w)} height={Math.max(0, h)} fill={c} opacity={wash} /> : null}
+      <RoughPaths paths={paths.fill} fill={c} className="sk" />
+      <RoughPaths paths={paths.outline} stroke={ink} className="sk" />
+    </g>
+  );
+}
+
+/** Small legend swatch for a semantic kind. */
+export function SemSwatch({ kind, color, seed = 500, size = [22, 16] }) {
+  const [w, h] = size;
+  return (
+    <svg className="sketch-swatch" viewBox={`0 0 ${w} ${h}`} width={w} height={h} aria-hidden="true">
+      <HatchedRect x={1.5} y={1.5} w={w - 3} h={h - 3} kind={kind} color={color} seed={seed} />
+    </svg>
+  );
+}
+
+/** Legend row: one hand-drawn swatch per kind. `labels` overrides the default SEM labels. */
+export function SemLegend({ kinds = SEM_KINDS, labels = {}, className = "" }) {
+  return (
+    <div className={`sem-legend ${className}`}>
+      {kinds.map((k, i) => (
+        <span key={k}>
+          <SemSwatch kind={k} seed={510 + i * 3} /> {labels[k] || SEM[k].label}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Hand-drawn arrow from `from` to `to` ([x, y] each), slightly bent. `bend` is the sideways
+ * offset of the curve as a share of its length (negative bends the other way).
+ */
+export function roughArrowPaths(from, to, { bend = 0.18, seed = 1, head = 10, strokeWidth = 1.4 } = {}) {
+  const [x1, y1] = from;
+  const [x2, y2] = to;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const cx = (x1 + x2) / 2 - (dy / len) * len * bend;
+  const cy = (y1 + y2) / 2 + (dx / len) * len * bend;
+  const opts = { roughness: 0.7, bowing: 0.5, stroke: STROKE, strokeWidth };
+  const line = toPaths(gen.curve([[x1, y1], [cx, cy], [x2, y2]], { ...opts, seed }));
+  const ang = Math.atan2(y2 - cy, x2 - cx);
+  const heads = [-1, 1].flatMap((s, k) => {
+    const a = ang + Math.PI + s * 0.5;
+    return toPaths(gen.line(x2, y2, x2 + head * Math.cos(a), y2 + head * Math.sin(a), { ...opts, roughness: 0.5, seed: seed + 1 + k }));
+  });
+  return [...line, ...heads];
+}
+
+export const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /**
@@ -78,5 +162,5 @@ export function Mark({ show, type = "highlight", color = "rgba(212, 167, 106, 0.
     if (show) ann.current.show();
     else ann.current.hide();
   }, [show, type, color, strokeWidth, padding]);
-  return <span ref={ref}>{children}</span>;
+  return <span ref={ref} className="sk-mark">{children}</span>;
 }
