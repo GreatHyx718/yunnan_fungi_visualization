@@ -15,8 +15,7 @@ src/
 │   │   ├── BubbleMap.jsx      # 02. 州市县气泡地图
 │   │   ├── MonthBars.jsx      # 03. 月份堆叠条形图
 │   │   ├── Treemaps.jsx       # 04. 6-9 月矩形树图（每月一张）
-│   │   ├── Top5.jsx           # 05. 每月 top5 科排名表
-│   │   ├── FamilyCards.jsx    # 06. 科名片墙（滚动切换）
+│   │   ├── EdibleSpread.jsx   # 05–06. 每月 top5 可食科：笔记本跨页（左页写生、右页档案卡）
 │   │   ├── SeasonPath.jsx     # 07. 菌季路线：逐月点密度地图与海拔条
 │   │   ├── Amanita.jsx        # 08. 鹅膏属符号地图、热力图、属对比
 │   │   └── Poison.jsx         # 09. CDC 中毒数据（人数、死亡、起数）
@@ -72,7 +71,7 @@ import prefectures from "../data/prefectures.json";
 ### 跨组件导入
 ```javascript
 import { MAP_H, MAP_W, projection } from "./BubbleMap.jsx";  // 同级
-import { MONTH_NAME, byMonth } from "./Top5.jsx";
+import { DOT_R, dotPath, dots } from "./DotMap.jsx";
 ```
 
 ## 数据流

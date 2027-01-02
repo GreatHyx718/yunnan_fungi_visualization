@@ -855,7 +855,7 @@ body {
 }
 /* ---------- chapter 5: notebook spread, one month per page (EdibleSpread.jsx) ----------
    Album H0046-01 #39 mirrored into a spread (A3), sketches on torn paper (B1: W1112-2 #2,
-   W1028 #24, W1028 #4), tape (B3), clip (B4: H0046-05 #16), month tabs (B5: H0046-01 #23) and
+   W1028 #24, W1112-2 #7), tape (B3), clip (B4: H0046-05 #16), month tabs (B5: H0046-01 #23) and
    the archive card on dot paper (A5: H0032 #7). Inside the book everything is sized in book units:
    --u is 1/2000 of the book width, so the spread scales as one piece. */
 .c5 {
