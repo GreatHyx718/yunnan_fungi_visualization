@@ -199,6 +199,22 @@ body {
 .nb-sketch .sk-reveal.on {
   opacity: 1;
 }
+/* pen loops (sketch.jsx InkLoop): written on along the path (pathLength 1), --ld = delay */
+.sk-loop {
+  opacity: 0;
+  transition: opacity 0.2s ease var(--ld, 0ms);
+}
+.sk-loop path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0.1, 0.3, 1) var(--ld, 0ms);
+}
+.sk-loop.on {
+  opacity: 1;
+}
+.sk-loop.on path {
+  stroke-dashoffset: 0;
+}
 
 /* legend in the hand font */
 .nb-legend {
@@ -1843,6 +1859,789 @@ body {
     padding: 0 var(--page-pad);
   }
 }
+/* ---------- chapter 8: poisoning cases, one point per screen (PoisonCases.jsx, 版式 E) ----------
+   Screens 1 and 2 pin. Their content sits on a canvas of --cw x --ch units; one unit (--u) is
+   whatever makes the canvas fit the screen, at most 1.3px. The SVG charts use the same unit in
+   their viewBox, so chart text and page text keep their sizes relative to each other. The two
+   lists are written on ruled paper (A2: H0032 paper #9), one row per ruled line. */
+.c8 {
+  padding-top: 4vh;
+}
+.c8-screen {
+  position: relative;
+}
+.c8-s1 {
+  --cw: 1320;
+  --ch: 935;
+  /* height of the month chart row (chart + gap); the top half is pushed down by half of it
+     until that row comes in, so the screen stays centred */
+  --low: 324;
+}
+.c8-s2 {
+  --cw: 1320;
+  --ch: 960;
+}
+.c8-stage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  overflow: hidden;
+  container-type: size;
+}
+.c8-canvas {
+  --u: min(100cqw / var(--cw), 100cqh / var(--ch), 1.3px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: calc(var(--cw) * var(--u));
+  height: calc(var(--ch) * var(--u));
+  padding: calc(30 * var(--u)) calc(60 * var(--u));
+}
+.c8 svg,
+.c7-s1 svg,
+.c7-s3 svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+.c8 svg text,
+.c7-s1 svg text,
+.c7-s3 svg text {
+  font-family: var(--font-hand);
+  fill: var(--ink-pencil);
+}
+.c8-reveal {
+  opacity: 0;
+  transform: translateY(calc(14 * var(--u)));
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+.c8-reveal.on {
+  opacity: 1;
+  transform: none;
+}
+/* screen 1: 1 dot = 1 patient */
+.c8-s1__in {
+  display: flex;
+  flex-direction: column;
+}
+.c8-s1__top {
+  transform: translateY(calc(var(--low) / 2 * var(--u)));
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.c8-s1__in.is-low .c8-s1__top {
+  transform: none;
+}
+.c8-head .nb-kicker {
+  font-size: calc(24 * var(--u));
+}
+.c8-head h2 {
+  margin: calc(4 * var(--u)) 0 calc(12 * var(--u));
+  font-family: var(--font-title);
+  font-size: calc(64 * var(--u));
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink-pencil);
+}
+/* lede under the heading, in the notebook voice of the other chapters (chapter 3's intro) */
+.c8-lede {
+  position: relative;
+  max-width: calc(1120 * var(--u));
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: calc(23 * var(--u));
+  line-height: 1.5;
+  color: var(--ink-pencil);
+}
+.c8-lede--dead {
+  color: var(--sem-poisonous-ink);
+}
+.c8-key-dot {
+  display: inline-block;
+  width: calc(11 * var(--u));
+  height: calc(11 * var(--u));
+  border-radius: 50%;
+  background: var(--sem-poisonous);
+  vertical-align: 0.05em;
+}
+.c8-unit {
+  margin-top: calc(24 * var(--u));
+}
+/* dots are written in year by year (--d) once the screen is in view; the deaths then turn red
+   and grow, one year after the other (--dd). Each dot is a pen dot: a light fill inside a darker
+   wobbly outline (same colour, two opacities). The dot's centre is its origin (see UnitChart). */
+.c8-dot {
+  color: var(--ink-pencil);
+  fill-opacity: 0.34;
+  stroke-opacity: 0.6;
+  opacity: 0;
+  transform-origin: 0 0;
+  transition:
+    opacity 0.3s ease var(--d),
+    color 0.5s ease var(--dd),
+    fill-opacity 0.5s ease var(--dd),
+    transform 0.5s ease var(--dd);
+}
+.c8-screen.is-seen .c8-dot {
+  opacity: 1;
+}
+.c8-unit.is-dead .c8-dot.is-death {
+  color: var(--sem-poisonous);
+  fill-opacity: 1;
+  stroke-opacity: 1;
+  transform: scale(1.65);
+}
+.c8 .c8-t-unit {
+  font-size: 19px;
+  fill: var(--text-2);
+}
+.c8 .c8-t-year {
+  font-size: 26px;
+}
+.c8 .c8-t-n {
+  font-size: 21px;
+  fill: var(--text-2);
+}
+.c8 .c8-t-dead {
+  font-size: 21px;
+  fill: var(--sem-poisonous-ink);
+  opacity: 0;
+  transition: opacity 0.5s ease var(--dd);
+}
+.c8 .c8-t-dead.is-none {
+  fill: var(--text-3);
+}
+.c8-unit.is-dead .c8-t-dead {
+  opacity: 1;
+}
+/* dashed line at the smallest year, written in once the dots are in; a paper-coloured halo keeps
+   it readable over the dots */
+.c8-ref {
+  color: var(--paper);
+  opacity: 0;
+  transition: opacity 0.6s ease 1.5s;
+}
+.c8-screen.is-seen .c8-ref {
+  opacity: 1;
+}
+.c8-ref__halo {
+  stroke-opacity: 0.85;
+}
+.c8 .c8-t-ref {
+  font-size: 19px;
+  fill: var(--text-2);
+}
+/* screen 1, lower half: 2025 by month */
+.c8-s1__low {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(40 * var(--u));
+  height: calc(300 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+.c8-s1__side {
+  display: flex;
+  flex-direction: column;
+  width: calc(420 * var(--u));
+  padding-top: calc(8 * var(--u));
+}
+.c8-canvas .c8-s1__side .c8-datanote {
+  margin-top: calc(34 * var(--u));
+}
+.c8 .c8-t-title,
+.c7-s3 .c8-t-title {
+  font-family: var(--font-title);
+  font-size: 34px;
+  stroke: var(--ink-pencil);
+  stroke-width: 0.4px;
+  paint-order: stroke;
+}
+.c8 .c8-t-sub,
+.c7-s3 .c8-t-sub {
+  font-size: 21px;
+  fill: var(--text-2);
+}
+.c8 .c8-t-v,
+.c7-s3 .c8-t-v {
+  font-size: 19px;
+  fill: var(--text-2);
+}
+.c8 .c8-t-m,
+.c7-s3 .c8-t-m {
+  font-size: 18px;
+  fill: var(--text-3);
+}
+.c8 .c8-bar.is-peak .c8-t-m {
+  fill: var(--ink-pencil);
+}
+.c8 .c8-t-note,
+.c7-s3 .c8-t-note {
+  font-size: 21px;
+}
+.c8-bar {
+  opacity: 0;
+  transition: opacity 0.45s ease var(--d);
+}
+.c8-month.is-on .c8-bar {
+  opacity: 1;
+}
+.c8-bar:not(.is-peak) .c8-bar__shape {
+  opacity: 0.45;
+}
+.c8-bracket {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.8s;
+}
+.c8-month.is-on .c8-bracket {
+  opacity: 1;
+}
+/* the data notes, sized in canvas units */
+.c8-canvas .c8-datanote {
+  flex: none;
+  box-sizing: border-box;
+  width: calc(420 * var(--u));
+  max-width: none;
+  margin: calc(40 * var(--u)) 0 0;
+  padding: calc(28 * var(--u)) calc(26 * var(--u)) calc(20 * var(--u));
+}
+.c8-canvas .c8-datanote .nb-datanote__tape {
+  top: calc(-12 * var(--u));
+  width: calc(110 * var(--u));
+}
+.c8-canvas .c8-datanote .nb-datanote__label {
+  font-size: calc(19 * var(--u));
+}
+.c8-canvas .c8-datanote .nb-datanote__body {
+  font-size: calc(18 * var(--u));
+}
+/* screen 2: two lists on facing pages */
+.c8-title {
+  max-width: calc(1120 * var(--u));
+  margin: calc(4 * var(--u)) 0 calc(22 * var(--u));
+  text-wrap: balance;
+  font-family: var(--font-title);
+  font-size: calc(54 * var(--u));
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-pencil);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+.c8-spread {
+  --line: calc(32 * var(--u));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  filter: drop-shadow(0 2px 3px rgba(60, 45, 25, 0.12)) drop-shadow(0 10px 18px rgba(60, 45, 25, 0.1));
+}
+.c8-page,
+.c8-rule__page {
+  /* ruled tile: five lines and the margin line (at 15.3% of its width) */
+  --tile-w: calc(var(--line) * 5 * 1200 / 298);
+  position: relative;
+  background: #fbf8f2 url("../images/lines-h0032-9.webp") repeat-y;
+  background-size: var(--tile-w) calc(var(--line) * 5);
+  background-position: calc(var(--margin-x) - 0.153 * var(--tile-w)) var(--line-shift, 0px);
+}
+.c8-page {
+  --margin-x: calc(40 * var(--u));
+  --line-shift: calc(var(--line) * 0.12);
+  padding: var(--line) calc(20 * var(--u)) calc(var(--line) * 0.5) calc(6 * var(--u));
+}
+.c8-page--left {
+  border-radius: 3px 0 0 3px;
+}
+/* pen loops over a page, in page units (PoisonCases.jsx PAGE) */
+.c8-page__marks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(600 * var(--u));
+  pointer-events: none;
+}
+.c8-page__brace {
+  opacity: 0;
+  transition: opacity 0.5s ease 1.4s;
+}
+.c8-page__brace.on {
+  opacity: 1;
+}
+.c8 .c8-t-brace {
+  font-size: 19px;
+}
+.c8-page--right {
+  border-radius: 0 3px 3px 0;
+}
+/* the fold between the pages */
+.c8-page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(56 * var(--u));
+  pointer-events: none;
+}
+.c8-page--left::after {
+  right: 0;
+  background: linear-gradient(to left, rgba(70, 50, 25, 0.13), rgba(70, 50, 25, 0));
+}
+.c8-page--right::after {
+  left: 0;
+  background: linear-gradient(to right, rgba(70, 50, 25, 0.13), rgba(70, 50, 25, 0));
+}
+.c8-page__title {
+  height: var(--line);
+  margin: 0;
+  padding-left: calc(46 * var(--u));
+  font-family: var(--font-title);
+  font-size: calc(27 * var(--u));
+  line-height: var(--line);
+  color: var(--ink-pencil);
+}
+.c8-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.c8-row {
+  display: grid;
+  align-items: center;
+  column-gap: calc(10 * var(--u));
+  height: var(--line);
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: calc(21 * var(--u));
+  line-height: var(--line);
+  color: var(--ink-pencil);
+}
+.c8-page--left .c8-row {
+  grid-template-columns: calc(30 * var(--u)) minmax(0, 1fr) calc(210 * var(--u)) calc(92 * var(--u));
+}
+.c8-page--right .c8-row {
+  grid-template-columns: calc(30 * var(--u)) minmax(0, 1fr) calc(76 * var(--u)) calc(210 * var(--u));
+}
+.c8-row--head {
+  font-size: calc(16 * var(--u));
+  color: var(--text-3);
+}
+.c8-years {
+  display: flex;
+}
+.c8-years > span {
+  width: calc(35 * var(--u));
+  text-align: center;
+}
+.c8-name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.c8-n {
+  text-align: center;
+}
+.c8-boxes {
+  height: calc(34 * var(--u));
+}
+.c8-cross {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  margin: 0 auto;
+}
+/* rows are written in one after the other when their page comes up */
+.c8-row--item {
+  opacity: 0;
+  transform: translateX(calc(-8 * var(--u)));
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+  transition-delay: calc(var(--i) * 70ms);
+}
+.c8-page.is-on .c8-row--item {
+  opacity: 1;
+  transform: none;
+}
+.c8-row.c8-page__key {
+  display: flex;
+  align-items: center;
+  gap: calc(24 * var(--u));
+  padding-left: calc(46 * var(--u));
+  font-size: calc(16 * var(--u));
+  color: var(--text-2);
+}
+.c8-key {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+}
+.c8-key .c8-boxes {
+  height: calc(28 * var(--u));
+}
+.c8-key .c8-cross {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+  margin: 0 calc(4 * var(--u));
+}
+.c8-s2__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(40 * var(--u));
+  margin-top: calc(18 * var(--u));
+}
+/* positioned: rough-notation places the highlight relative to this paragraph */
+.c8-bottom {
+  position: relative;
+  max-width: calc(760 * var(--u));
+  margin: calc(16 * var(--u)) 0 0;
+  font-family: var(--font-hand);
+  font-size: calc(25 * var(--u));
+  line-height: 1.45;
+  color: var(--ink-pencil);
+}
+.c8-s2 .c8-datanote {
+  width: calc(470 * var(--u));
+  margin-top: calc(16 * var(--u));
+}
+/* screen 3: Grandma's rule, one ruled page */
+.c8-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) 15rem;
+  gap: 3rem;
+  align-items: center;
+  justify-content: center;
+  padding: 16vh var(--page-pad) 12vh;
+}
+.c8-rule__page {
+  --line: 2.2rem;
+  --margin-x: 3.2rem;
+  --line-shift: 0.3rem;
+  padding: var(--line) 2.2rem calc(var(--line) * 1.5) 4.2rem;
+  border-radius: 3px;
+  transform: rotate(-0.6deg);
+  filter: drop-shadow(0 2px 3px rgba(60, 45, 25, 0.12)) drop-shadow(0 10px 18px rgba(60, 45, 25, 0.1));
+}
+.c8-rule__page p {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: var(--line);
+  color: var(--ink-pencil);
+}
+.c8-rule__page .c8-rule__kicker {
+  color: var(--text-3);
+}
+.c8-rule__page .c8-rule__big {
+  margin: calc(var(--line) * 0.5) 0;
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  line-height: calc(var(--line) * 1.5);
+}
+.c8-rule__grandma .nb-ph {
+  min-height: 18rem;
+  margin: 0;
+  text-align: center;
+}
+/* narrow screens: nothing pins; the canvas is as wide as the screen and the content flows */
+.c8-screen.is-narrow .c8-stage {
+  position: static;
+  display: block;
+  height: auto;
+  padding: 7vh var(--page-pad) 0;
+  overflow: visible;
+  container-type: inline-size;
+}
+.c8-screen.is-narrow .c8-canvas {
+  --u: calc(100cqw / 600);
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+.c8-screen.is-narrow .c8-s1__top {
+  transform: none;
+}
+.c8-screen.is-narrow .c8-s1__low,
+.c8-screen.is-narrow .c8-s2__foot {
+  flex-direction: column;
+  height: auto;
+}
+.c8-screen.is-narrow .c8-s1__side {
+  width: auto;
+  padding-top: 0;
+}
+.c8-screen.is-narrow .c8-spread {
+  grid-template-columns: 1fr;
+  gap: calc(28 * var(--u));
+}
+.c8-screen.is-narrow .c8-page {
+  border-radius: 3px;
+}
+.c8-screen.is-narrow .c8-page::after {
+  display: none;
+}
+@media (max-width: 900px) {
+  .c8-rule {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10vh var(--page-pad) 8vh;
+  }
+  .c8-rule__page {
+    padding: var(--line) 1.2rem calc(var(--line) * 1.5) 3.4rem;
+    --margin-x: 2.6rem;
+  }
+  .c8-rule__grandma .nb-ph {
+    min-height: 10rem;
+  }
+}
+/* ---------- chapter 7: poisonous species (PoisonSpecies.jsx, 版式 E) ----------
+   Screens 1 and 3 pin on a canvas like chapter 8's screens; screen 2 is chapter 2's map and
+   notes column (版式 A classes). */
+/* screen 1: 1 dot = 1 species, sorted as you scroll (the dots are moved by script, not CSS) */
+.c7-s1 {
+  --cw: 1320;
+  --ch: 760;
+}
+.c7-sort {
+  position: relative;
+  margin-top: calc(26 * var(--u));
+}
+.c7-sort__line {
+  opacity: 0.55;
+}
+.c7-sort__ch {
+  opacity: 0.5;
+  transition: opacity 0.5s ease;
+}
+.c7 .c7-t-hint {
+  font-size: 19px;
+  fill: var(--text-2);
+  transition: opacity 0.4s ease;
+}
+.c7-t-hint.is-gone {
+  opacity: 0;
+}
+.c7 .c7-t-group {
+  font-size: 20px;
+}
+.c7 .c7-t-count {
+  font-family: var(--font-title);
+  font-size: 26px;
+}
+.c7 .c7-t-pick {
+  font-size: 18px;
+}
+/* a pen dot: light fill inside a darker outline, pencil grey in the cloud, the kind's colour
+   once it has passed the pencil line */
+.c7-fdot {
+  color: var(--ink-pencil);
+  fill-opacity: 0.3;
+  stroke-opacity: 0.6;
+  cursor: default;
+  transition:
+    color 0.5s ease,
+    fill-opacity 0.5s ease,
+    opacity 0.5s ease;
+}
+.c7-fdot.is-sorted {
+  fill-opacity: 0.75;
+  stroke-opacity: 0.95;
+}
+.c7-fdot.is-sorted.is-edible {
+  color: var(--sem-edible);
+}
+.c7-fdot.is-sorted.is-poisonous {
+  color: var(--sem-poisonous);
+}
+.c7-fdot.is-sorted.is-edibleToxic {
+  color: var(--sem-edible-toxic);
+}
+/* steps 2 and 3: everything but the group (or genus) in question fades */
+.c7-sort__group,
+.c7-sort__et {
+  transition: opacity 0.5s ease;
+}
+.c7-sort.is-step2 .c7-fdot:not(.is-edibleToxic),
+.c7-sort.is-step2 .c7-sort__group:not(.is-edibleToxic),
+.c7-sort.is-step2 .c7-sort__ch,
+.c7-sort.is-step3 .c7-fdot:not(.is-amanita),
+.c7-sort.is-step3 .c7-sort__group,
+.c7-sort.is-step3 .c7-sort__ch {
+  opacity: 0.22;
+}
+.c7-sort__et {
+  opacity: 0;
+}
+.c7-sort__et.on {
+  opacity: 1;
+}
+.c7-sort__et.on.is-past {
+  opacity: 0.3;
+}
+/* the notes take the place of the cloud once the dots have left it, one at a time */
+.c7-sort__notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(300 * var(--u));
+}
+.c7-sort__note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(calc(10 * var(--u)));
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+  pointer-events: none;
+}
+.c7-sort__note.on {
+  opacity: 1;
+  transform: none;
+}
+.c7-sort .c8-lede {
+  font-size: calc(22 * var(--u));
+}
+.c7-sort .c8-datanote {
+  width: calc(290 * var(--u));
+  margin-top: calc(24 * var(--u));
+}
+/* narrow screens: the sorted groups, then the notes in the flow */
+.c7-sort.is-still .c7-sort__svg {
+  width: 100%;
+}
+.c7-sort.is-still .c7-sort__notes,
+.c7-sort.is-still .c7-sort__note {
+  position: static;
+  width: auto;
+}
+.c7-sort.is-still .c7-sort__note {
+  margin-top: calc(24 * var(--u));
+  transform: none;
+}
+.c7-sort.is-still .c7-sort__note .c8-lede {
+  font-size: calc(24 * var(--u));
+}
+/* positioned: rough-notation places the highlight relative to this paragraph */
+.c7-lede {
+  position: relative;
+  max-width: 46rem;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink-pencil);
+}
+.c7-h3 {
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+  font-family: var(--font-title);
+  font-size: clamp(2.3rem, 3.4vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink-pencil);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  -webkit-text-stroke: 0.4px currentColor;
+}
+/* screen 2: grey dots for all other records, pen dots for the poisonous kinds */
+.c7-map__grey {
+  fill: var(--sem-other);
+  fill-opacity: 0.5;
+}
+.c7-dot {
+  fill-opacity: 0.75;
+  stroke-opacity: 1;
+}
+.c7-dot.is-poisonous {
+  color: var(--sem-poisonous);
+}
+.c7-dot.is-edibleToxic {
+  color: var(--sem-edible-toxic);
+}
+.c7-map .sk-loop.on.is-past {
+  opacity: 0.35;
+  transition-duration: 0.6s;
+}
+/* screen 3: heights and families */
+.c7-s3 {
+  --cw: 1320;
+  --ch: 900;
+}
+.c7-s3__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(40 * var(--u));
+  margin-top: calc(6 * var(--u));
+}
+.c7-s3__col {
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+  min-width: 0;
+}
+.c7-s3__col:first-child {
+  width: calc(620 * var(--u));
+}
+.c7-s3__col:last-child {
+  width: calc(560 * var(--u));
+}
+.c7-s3 .c8-lede {
+  font-size: calc(22 * var(--u));
+}
+.c7-s3 svg {
+  max-width: 100%;
+}
+.c7-cap {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: calc(17 * var(--u));
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.c7-s3 .c7-t-fam {
+  font-size: 20px;
+}
+.c7-s3 .c7-t-key {
+  font-size: 17px;
+  fill: var(--text-2);
+}
+.c7-medians {
+  opacity: 0;
+  transition: opacity 0.6s ease 1.4s;
+}
+.c7-height.is-on .c7-medians {
+  opacity: 1;
+}
+.c7-frow {
+  opacity: 0;
+  transition: opacity 0.45s ease var(--d);
+}
+.c7-family.is-on .c7-frow {
+  opacity: 1;
+}
+.c7-pair .nb-ph {
+  min-height: calc(96 * var(--u));
+  margin: 0;
+  padding: calc(12 * var(--u)) calc(16 * var(--u));
+  font-size: calc(17 * var(--u));
+}
+.c7-pair .nb-ph span {
+  font-size: calc(15 * var(--u));
+}
+.c8-screen.is-narrow .c7-s3__body {
+  flex-direction: column;
+  gap: calc(40 * var(--u));
+}
+.c8-screen.is-narrow .c7-s3__col {
+  width: auto;
+}
 /* storyboard that fades in as it comes up from the bottom of the screen (App.jsx `fade`) */
 .storyboard.sb-fade {
   opacity: 0;
@@ -1862,6 +2661,8 @@ body {
   }
   .nb-sketch .sk-fade,
   .nb-sketch .sk-reveal,
+  .sk-loop,
+  .sk-loop path,
   .nb-col__list,
   .nb-dot,
   .nb-route__reveal,
@@ -1872,7 +2673,24 @@ body {
   .c5-clip,
   .c5-slot,
   .c5-slot .c5-card,
-  .c5-mcard {
+  .c5-mcard,
+  .c8-reveal,
+  .c8-ref,
+  .c7-fdot,
+  .c7-sort__ch,
+  .c7-sort__group,
+  .c7-sort__et,
+  .c7-sort__note,
+  .c7-t-hint,
+  .c8-page__brace,
+  .c7-medians,
+  .c7-frow,
+  .c8-s1__top,
+  .c8-dot,
+  .c8 .c8-t-dead,
+  .c8-bar,
+  .c8-bracket,
+  .c8-row--item {
     transition: none;
   }
   .c5-mcard__in,

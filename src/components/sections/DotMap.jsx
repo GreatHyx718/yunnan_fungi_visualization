@@ -14,7 +14,7 @@ import useInView from "../notebook/useInView.js";
 //   Each note lights up the prefectures it talks about (deeper paper colour, bold name) and puts
 //   its number beside them; dots elsewhere fade while the note is current.
 // The map, projection, dot positions, base map and tooltip are exported so chapter 6
-// (SeasonPath.jsx) draws the same map.
+// (SeasonPath.jsx) and chapter 7 (PoisonSpecies.jsx) draw the same map.
 export const DOT_W = 640;
 export const DOT_H = 600;
 export const dotProjection = geoMercator().fitExtent(
@@ -104,7 +104,8 @@ const LABEL_SHIFT = {
 // note number markers (map units), one entry per note; empty for notes about the whole map
 const MARKERS = [[], [[338, 574]], [[92, 40]], [[340, 248]], [[62, 170], [128, 392], [370, 392]]];
 const HIGHLIGHT = [[], [PF.banna], [PF.lijiang, PF.diqing], [PF.chuxiong, PF.kunming], [PF.nujiang, PF.lincang, PF.yuxi]];
-const labels = prefectures.features.map((f) => {
+/** Prefecture name positions (map units), shared with chapter 7. */
+export const PLACE_LABELS = prefectures.features.map((f) => {
   const id = f.properties.adcode;
   const [cx, cy] = dotPath.centroid(f);
   const [dx, dy] = LABEL_SHIFT[id] || [0, 0];
@@ -157,7 +158,7 @@ export function dotTip(r) {
 }
 const markerCircle = (seed) => toPaths(gen.circle(0, 0, 22, { roughness: 0.8, stroke: STROKE, strokeWidth: 1.3, seed }));
 const MARKER_PATHS = MARKERS.map((list, step) => list.map((_, k) => markerCircle(900 + step * 5 + k)));
-function MapMarker({ x, y, n, paths, state, scale }) {
+export function MapMarker({ x, y, n, paths, state, scale }) {
   return (
     <g className={`nb-mapnum is-${state}`} transform={`translate(${x},${y}) scale(${scale})`}>
       <circle r={11} className="nb-mapnum__bg" />
@@ -223,7 +224,7 @@ function DotMapChart({ active, still, d, tip }) {
               </g>
             ))}
           </g>
-          {labels.map((l) => (
+          {PLACE_LABELS.map((l) => (
             <text key={l.id} x={l.x} y={l.y} textAnchor="middle" className={`nb-place is-${prefState(l.id)}`}>
               {l.name}
               <tspan className="nb-place__n" dx="4">
@@ -336,7 +337,7 @@ export default function DotMap() {
     <section id="map" className="nb-page nb-a">
       <header className="nb-a__head">
         <p className="nb-kicker">Observations by location</p>
-        <h2>Records gather at the two ends of Yunnan</h2>
+        <h2>Mushroom records across Yunnan&rsquo;s prefectures</h2>
       </header>
       <NotesColumn notes={notes} readingLine={0.3} gapAbove="2.2rem" renderChart={(active, { still }) => <DotMapChart active={active} still={still} d={d} tip={tip} />} />
     </section>

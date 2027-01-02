@@ -17,8 +17,9 @@ src/
 │   │   ├── Treemaps.jsx       # 04. 6-9 月矩形树图（每月一张）
 │   │   ├── EdibleSpread.jsx   # 05–06. 每月 top5 可食科：笔记本跨页（左页写生、右页档案卡）
 │   │   ├── SeasonPath.jsx     # 07. 菌季路线：逐月点密度地图与海拔条
-│   │   ├── Amanita.jsx        # 08. 鹅膏属符号地图、热力图、属对比
-│   │   └── Poison.jsx         # 09. CDC 中毒数据（人数、死亡、起数）
+│   │   ├── Amanita.jsx        # 旧版有毒物种（粒子分流、气泡地图、热力图），页面已不用；TOXIC_SPECIES 给第 7 章用
+│   │   ├── PoisonSpecies.jsx  # 08. 有毒物种：滚动分拣的物种点阵、有毒记录地图、海拔和同科对比
+│   │   └── PoisonCases.jsx    # 09. 中毒病例：单位图、2025 年按月、两张手写清单、外婆的叮嘱
 │
 ├── utils/                      # 工具与常量
 │   ├── theme.js              # 主题、颜色、数据、常量、辅助函数
@@ -84,7 +85,7 @@ import { DOT_R, dotPath, dots } from "./DotMap.jsx";
 
 2. **数据加载**
    - `theme.js` 导入 `app-data.json`
-   - 导出结构化常量（`records`, `top5`, `cdc` 等）
+   - 导出结构化常量（`records`, `top5`, `cdc` 等；`lit` 是 Wu 2019、Zhang 2021 对每个种的标记，第 7 章分组用）
    - 各组件通过 `theme.js` 获取数据
 
 3. **地理数据**

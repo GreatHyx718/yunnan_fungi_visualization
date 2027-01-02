@@ -1,0 +1,267 @@
+﻿year,pdf_page,clinical_type,species_cell,incidents_all_provinces,patients,deaths,distribution,yunnan_incidents_min,yunnan_incidents_max,exact
+2020,6,Acute liver failure,Amanita exitialis,11,36,2,"Feb 24 to Mar 30, Guangdong; June 22 to July 22, Yunnan",1,10,no
+2020,6,Acute liver failure,Amanita subpallidorosea,4,8,4,"Sept 16 to Oct 15, Yunnan and Guizhou",1,3,no
+2020,6,Acute liver failure,Galerina sulciceps,6,12,2,"Oct 8 to 16, Yunnan, Sichuan, and Guizhou",1,4,no
+2020,6,Rhabdomyolysis,Russula subnigricans,10,26,4,"June 26 to Oct 4, Yunnan, Zhejiang, and Hunan",1,8,no
+2020,6,Rhabdomyolysis,Russula subnigricans and R. japonicaG,1,4,0,"July 5, Yunnan",1,1,yes
+2020,6,Acute renal failure,Amanita gymnopus,3,4,0,"June 14 to July 7, Hunan and Yunnan; Oct 10, Zhejiang",1,1,yes
+2020,6,Acute renal failure,Amanita pseudoporphyria,14,49,3,"June 6 to Oct 14, Hunan, Guangxi, and Yunnan",1,12,no
+2020,7,Gastroenteritis,Baorangia major and B. pseudocalopusG,1,7,0,"July 19, Yunnan",1,1,yes
+2020,7,Gastroenteritis,Baorangia sp.,1,5,0,"July 23, Yunnan",1,1,yes
+2020,7,Gastroenteritis,Boletellus cf. emodensis,1,1,0,"Aug 12, Yunnan",1,1,yes
+2020,7,Gastroenteritis,Chlorophyllum molybdites,152,302,0,"Mar 28 to Oct 20, Hunan, Guangxi, Zhejiang, Anhui, Sichuan, Hubei, Yunnan, Chongqing, Jiangxi, Hainan, Henan, Guangdong, Fujian, Guizhou, and Jiangsu",1,138,no
+2020,7,Gastroenteritis,Entoloma cf. rhodopolium,1,5,0,"Aug 4, Yunnan",1,1,yes
+2020,7,Gastroenteritis,Entoloma spp.,17,51,0,"June 5 to Oct 18, Guangxi, Guizhou, Hunan, and Yunnan",1,14,no
+2020,7,Gastroenteritis,Hypholoma fasciculare,3,9,0,"July 8 to Dec 4, Sichuan and Yunnan",1,2,no
+2020,7,Gastroenteritis,Lactifluus pseudoluteopusU,1,5,0,"Aug 23, Yunnan",1,1,yes
+2020,8,Gastroenteritis,Neonothopanus aff. nambi,2,4,0,"May 13 to July 13, Yunnan",2,2,yes
+2020,8,Gastroenteritis,Omphalotus olearius,2,16,0,"Sept 9 to Nov 16, Yunnan",2,2,yes
+2020,8,Gastroenteritis,Rubroboletus sinicus and Retiboletus fuscusE,1,3,0,"June 18, Yunnan",1,1,yes
+2020,8,Gastroenteritis,Russula japonica,58,151,0,"May 31 to Oct 15, Hunan, Zhejiang, Chongqing, Anhui, Yunnan, Guizhou, Fujian, and Hubei",1,51,no
+2020,8,Gastroenteritis,Scleroderma cepa,4,11,0,"July 7 to Sept 27, Yunnan, Sichuan, Hunan, and Chongqing",1,1,yes
+2020,8,Gastroenteritis,Suillus pinetorum,1,8,0,"July 21, Yunnan",1,1,yes
+2020,8,Gastroenteritis,Thicholoma highlandense,1,2,0,"Nov 13, Yunnan",1,1,yes
+2020,9,Gastroenteritis,Tricholoma stans,1,6,0,"Nov 14, Yunnan",1,1,yes
+2020,9,Psycho-neurological disorder,Amanita cf. subfrostiana,1,2,0,"July 21, Yunnan",1,1,yes
+2020,9,Psycho-neurological disorder,Amanita subglobosa,17,49,0,"June 19 to Sept 24, Guizhou, Anhui, Chongqing, Sichuan, Yunnan, and Hunan",1,12,no
+2020,9,Psycho-neurological disorder,Clitocybe dealbata,1,2,0,"July 15, Yunnan",1,1,yes
+2020,9,Psycho-neurological disorder,Gymnopilus dilepis,6,13,0,"June 21 to Sept 23, Sichuan, Yunnan, and Guizhou",1,4,no
+2020,9,Psycho-neurological disorder,Gymnopilus spp.,5,8,0,"May 9 to Oct 3, Jiangxi, Hubei, Hunan, and Yunnan",1,2,no
+2020,9,Psycho-neurological disorder,Gyromitra venenata,2,4,0,"Mar 13 to 21, Guizhou, Yunnan",1,1,yes
+2020,9,Psycho-neurological disorder,Inosperma aff. virosum,2,16,0,"Sept 9 to 16, Yunnan",2,2,yes
+2020,9,Psycho-neurological disorder,Lanmaoa asiatica,1,4,0,"July 19, Yunnan",1,1,yes
+2020,9,Psycho-neurological disorder,Pseudosperma yunnanense,1,1,0,"July 10, Yunnan",1,1,yes
+2020,10,Unclassified,Agaricus blazeiE,1,2,0,"Aug 25, Yunnan",1,1,yes
+2020,10,Unclassified,Lactifluus tenuicystidiatusE,1,2,0,"Aug 25, Yunnan",1,1,yes
+2020,10,Unclassified,Panus tigrinusE,1,1,0,"May 16, Yunnan",1,1,yes
+2020,10,Unclassified,Scleroderma yunnanenseE,3,7,0,"June 25 to Sept 15, Hunan, Yunnan, and Fujian",1,1,yes
+2021,7,Acute liver failure,Amanita exitialis,3,8,1,"March 3, Guangdong; June 24 to 26, Yunnan",1,2,no
+2021,7,Acute liver failure,Amanita exitialis and A. fuligineoides,1,4,0,"July 2, Yunnan",1,1,yes
+2021,7,Acute liver failure,Amanita fuligineoides,2,9,1,"June 25 and July 2, Fujian, and Yunnan",1,1,yes
+2021,7,Acute liver failure,Amanita spp.,7,19,3,"June 22 to July 26, Yunnan, Hunan, Chongqing, and Zhejiang",1,4,no
+2021,7,Acute liver failure,Lepiota brunneoincarnata,15,45,3,"July 4 to September 28, Yunnan, Hebei, Shanxi, Xinjiang, Shandong, Inner Mongolia, Ningxia, Shaanxi, Jilin, Beijing, and Tianjin",1,5,no
+2021,7,Rhabdomyolysis,Russula subnigricans,16,50,6,"May 10 to September 9, Yunnan, Zhejiang, Hunan, Jiangsu, Fujian, Jiangxi, Guizhou, Guangdong, and Guangxi",1,8,no
+2021,7,Gastroenteritis,Agaricus atrodiscus,1,6,0,"July 28, Yunnan",1,1,yes
+2021,7,Gastroenteritis,Baorangia pseudocalopus,2,8,0,"June 23, Yunnan; September 17, Hunan",1,1,yes
+2021,7,Gastroenteritis,Boletellus indistinctus,1,6,0,"August 3, Yunnan",1,1,yes
+2021,7,Gastroenteritis,Chlorophyllum molybdites,65,120,0,"April 15 to December 27, Zhejiang, Guizhou, Hunan, Hainan, Fujian, Guangdong, Guangxi, Yunnan, Sichuan, Chongqing, Jiangsu, Hubei and Jiangxi",1,53,no
+2021,8,Gastroenteritis,Entoloma omiense,7,22,0,"June 6 to August 30, Fujian, Guangdong, Yunnan, Zhejiang, and Guizhou",1,3,no
+2021,8,Gastroenteritis,Entoloma aff. sinuatum,1,9,0,"August 8, Yunnan",1,1,yes
+2021,8,Gastroenteritis,Heimioporus gaojiaocong,3,5,0,"January 12, Yunnan (dried boletes bought from market); June 3 to July 20, Yunnan",3,3,yes
+2021,8,Gastroenteritis,Lactifluus pseudoluteopus,1,1,0,"June 4, Yunnan",1,1,yes
+2021,8,Gastroenteritis,Neoboletus venenatus,3,12,0,"March 10 and July 2, Hunan and Sichuan (dried boletes, bought from market); September 19, Yunnan",1,1,yes
+2021,8,Gastroenteritis,Omphalotus olearius,2,4,0,"July 28 and October 18, Yunnan",2,2,yes
+2021,8,Gastroenteritis,Omphalotus sp.,4,44,0,"July 11 and October 18, Yunnan",4,4,yes
+2021,8,Gastroenteritis,Ramaria gracilis,1,1,0,"August 28, Yunnan",1,1,yes
+2021,8,Gastroenteritis,Russula japonica,24,70,0,"May 25 to August 26, Guangxi, Hunan, Sichuan, Guizhou, Yunnan, Chongqing, Fujian, and Zhejiang",1,17,no
+2021,8,Gastroenteritis,Scleroderma cepa,4,7,0,"July 5 to August 25, Yunnan; October 27 to November 15, Hunan",1,3,no
+2021,8,Gastroenteritis,"Suillus pinetorum, Amanita javanica E, Boletus bainiugan E and Phlebopus portentosus E",1,8,0,"April 15, Yunnan",1,1,yes
+2021,8,Gastroenteritis,Tricholoma stans,1,2,0,"November 3, Yunnan",1,1,yes
+2021,8,Gastroenteritis,Tricholoma aff. stans,2,5,0,"November 2 and December 1, Guizhou and Yunnan",1,1,yes
+2021,9,Psycho-neurological disorder,Amanita melleialba,1,1,0,"August 10, Yunnan",1,1,yes
+2021,9,Psycho-neurological disorder,Amanita orientigemmata,1,2,0,"August 10, Yunnan",1,1,yes
+2021,9,Psycho-neurological disorder,Amanita pseudopantherina,1,1,0,"August 9, Yunnan",1,1,yes
+2021,9,Psycho-neurological disorder,Lanmaoa asiatica,1,1,0,"July 2, Yunnan",1,1,yes
+2021,9,Unclassified,Laccaria vinaceoavellanea E,1,2,0,"August 1, Yunnan",1,1,yes
+2021,9,Unclassified,Russula densifolia E,1,2,0,"August 13, Yunnan",1,1,yes
+2021,9,Unclassified,Scleroderma yunnanense E,1,4,0,"July 2, Yunnan",1,1,yes
+2022,7,Acute liver failure,Amanita exitialis,14,41,7,"February 13 to April 1, Fujian and Guangdong; May 6 to 30, Sichuan and Guizhou; June 7 to July 2, Yunnan",1,10,no
+2022,7,Acute liver failure,Amanita fuligineoides,1,4,0,"June 8, Yunnan",1,1,yes
+2022,7,Acute liver failure,Galerina sulciceps,9,33,3,"June 19, Guizhou; September 22 to November 26, Sichuan, Yunnan, Guizhou",1,6,no
+2022,7,Acute liver failure,Galerina sp.,1,1,0,"June 19, Yunnan",1,1,yes
+2022,7,Acute liver failure,Lepiota brunneoincarnata,11,17,0,"June 27, Ningxia; July 5, Yunnan; July 15 to August 28, Ningxia",1,9,no
+2022,7,Rhabdomyolysis,Russula subnigricans,11,32,6,"June 22 to September 23, Yunnan, Hunan",1,10,no
+2022,7,Rhabdomyolysis,Russula subnigricans and R. adustaE,2,3,0,"August 18 and September 5, Yunnan",2,2,yes
+2022,7,Acute renal failure,Amanita neoovoidea,4,6,0,"June 16, Yunnan; September 19 to October 1, Zhejiang; November 4, Chongqing (bought from market)",1,2,no
+2022,7,Acute renal failure,Amanita oberwinklerana,5,11,0,"June 23 to July 1, Guizhou and Yunnan; August 1, Jiangsu; August 31, Hebei",1,2,no
+2022,7,Acute renal failure,Amanita pseudoporphyria,9,20,0,"May 25 to July 6, Guangxi, Jiangxi, Hubei, Hunan, Yunnan",1,5,no
+2022,8,Gastroenteritis,Albatrellus dispansus,1,1,0,"August 1, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Baorangia major,2,9,0,"May 26 and 29, Yunnan (one incident bought from market)",2,2,yes
+2022,8,Gastroenteritis,Chlorophyllum globosum,1,4,0,"May 31, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Chlorophyllum molybdites,114,257,0,"April 2 to December 6, Guangdong, Hubei, Jiangxi, Guangxi, Hunan, Fujian, Sichuan, Chongqing, Yunnan, Shandong, Anhui, Jiangsu, Sichuan, Zhejiang, Shanghai, Fujian (5 patients in 4 incidents from Guangdong, Shanghai and Jiangsu were eaten raw)",1,101,no
+2022,8,Gastroenteritis,Coprinopsis aesontiensis,1,6,0,"April 21, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Entoloma cf. sinuatum,1,2,0,"August 13, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Entoloma omiense,5,15,0,"June 6, Yunnan; July 12 and August 13, Guangxi, Guangdong; September 14 and 21, Zhejiang, Guizhou",1,1,yes
+2022,8,Gastroenteritis,Gymnopus densilamellatus,1,3,0,"May 30, Yunnan (bought from market)",1,1,yes
+2022,8,Gastroenteritis,Gymnopus dryophilus,1,1,0,"June 15, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Lactarius laccarioides,1,1,0,"August 7, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Lactarius rubrocorrugatus,1,1,0,"June 13, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Lactifluus pseudoluteopus,1,3,0,"June 14, Yunnan (bought from market)",1,1,yes
+2022,8,Gastroenteritis,Lactifluus piperatus,1,5,0,"June 23, Yunnan",1,1,yes
+2022,8,Gastroenteritis,"Omphalotus guepiniformis and Macrolepiota proceraE,M,G",1,8,0,"October 5, Yunnan",1,1,yes
+2022,8,Gastroenteritis,Omphalotus olearius,1,3,0,"September 24, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Omphalotus yunnanensis nom. prov.,1,1,0,"September 24, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Rubroboletus latisporus,2,10,0,"July 22, Yunnan; October 2, Guizhou",1,1,yes
+2022,9,Gastroenteritis,Russula japonica,42,136,0,"May 16 to October 27, Yunnan, Hunan, Chongqing, Sichuan, Zhejiang, Guizhou, Anhui",1,36,no
+2022,9,Gastroenteritis,"Russula japonica, Suillus granulatusE,G and Tylopilus pseudoballouiE",1,1,0,"July 16, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Russula japonica and Gomphus sp.U,1,1,0,"July 11, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Scleroderma aff. albidum,1,2,0,"September 7, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Scleroderma cf. areolatum and Scleroderma yunnanenseE,1,9,2,"June 12, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Scleroderma cepa,9,41,0,"June 20 to August 7, Yunnan; September 9 and 18, Yunnan, Hunan; October 25, Zhejiang",2,7,no
+2022,9,Gastroenteritis,"Scleroderma cepa and S. bovistaE,M",1,2,0,"June 17, Yunnan",1,1,yes
+2022,9,Gastroenteritis,"Suillus phylopictus, Amanita vaginata complexU, Lactarius cinnamomeusE, Russula compactaE, Cortinarius hinnuleoarmillatusU, Veloporphyrellus pseudovelatusU, Entoloma undatumU, Lactarius brachycystidiatusU and Russula spp.U",1,2,0,"July 8, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Tricholoma equestre and Tricholoma sp.U,1,1,0,"October 10, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Thicholoma highlandense and Tricholoma sp.G,1,6,0,"October 6, Yunnan",1,1,yes
+2022,9,Gastroenteritis,"Tricholoma highlandense, Gomphus floccosusG, Boletus sp.U, Russula spp.U and Ramaria sp.U",1,4,0,"June 14, Yunnan",1,1,yes
+2022,9,Gastroenteritis,Tricholoma olivaceum,1,2,0,"August 18, Yunnan",1,1,yes
+2022,9,Psycho-neurological disorder,Amanita concentrica,1,2,0,"June 15, Yunnan",1,1,yes
+2022,10,Psycho-neurological disorder,Anthracoporus holophaeus,1,1,0,"June 10, Yunnan",1,1,yes
+2022,10,Psycho-neurological disorder,Anthracoporus nigropurpureus,9,17,0,"June 10 to July 13, Sichuan, Yunnan, Zhejiang",1,7,no
+2022,10,Psycho-neurological disorder,Clitocybe nebularis,1,1,0,"August 25, Yunnan",1,1,yes
+2022,10,Psycho-neurological disorder,"Collybia humida nom. prov., Spodocybe venenata nom. prov.P, Hypholoma fasciculareG, Pholiota multicingulataG, Gymnopus dryophilusG, Lactarius citrinusG, Mycena puraP, Lepiota magnisporaU, Cystodermella lacteaU, Laccaria sp.U, Cystoderma amianthinumE and Armillaria melleaE",1,20,0,"October 19, Yunnan",1,1,yes
+2022,10,Psycho-neurological disorder,Inosperma cf. gregarium,1,1,0,"September 22, Yunnan",1,1,yes
+2022,10,Psycho-neurological disorder,Inosperma hainanense,2,7,0,"August 9, Guangxi; September 30, Yunnan (5 Burmese)",1,1,yes
+2022,10,Psycho-neurological disorder,Laetiporus versisporus,1,1,0,"June 28, Yunnan",1,1,yes
+2022,10,Psycho-neurological disorder,Lanmaoa asiatica,12,14,0,"July 6 to October 20, Guangdong, Chongqing, Yunnan, Hunan (9 patients from 7 incidents ate boletes bought from Yunnan market)",1,9,no
+2022,10,Psycho-neurological disorder,Pseudosperma citrinostipes and Inocybe aff. pseudoreductaP,1,4,0,"July 3, Yunnan",1,1,yes
+2022,10,Unclassified,Amanita pseudoprincepsE,1,2,0,"August 12, Yunnan",1,1,yes
+2022,11,Unclassified,Boletus bainiuganE and B. reticulocepsE,1,28,0,"January 13, Yunnan (dried boletes, bought from market)",1,1,yes
+2022,11,Unclassified,"Lycoperdon perlatumE,M",1,1,0,"May 27, Yunnan",1,1,yes
+2022,11,Unclassified,"Macrocybe giganteaE,M",1,2,0,"May 25, Yunnan (was eaten raw)",1,1,yes
+2023,6,Acute liver failure,Amanita exitialis,9,20,0,"April 7 to 8, Guangdong; June 13 to August 20, Yunnan",1,8,no
+2023,6,Acute liver failure,"Amanita exitialis, A. zangii U and Amanita sp. U",1,1,1,"June 16, Yunnan",1,1,yes
+2023,6,Acute liver failure,Amanita cf. exitialis,1,5,0,"September 2, Yunnan",1,1,yes
+2023,6,Acute liver failure,Amanita pallidorosea,4,9,0,"July 2, Guizhou; July 29, Shandong; August 12, Yunnan; September 3, Shanxi",1,1,yes
+2023,6,Acute liver failure,Amanita spp.,3,6,0,"June 5 to August 10, Hubei, Yunnan, Shandong",1,1,yes
+2023,6,Acute liver failure,Galerina sulciceps,3,6,1,"March 30, Sichuan; April 23, Hunan; November 4, Yunnan",1,1,yes
+2023,6,Rhabdomyolysis,Russula subnigricans,12,35,2,"June 15 to August 17, Yunnan, Jiangxi, Guizhou, Chongqing and Hunan",1,8,no
+2023,6,Gastroenteritis,Chlorophyllum globosum,8,24,0,"May 3 to August 18, Guangdong, Hubei, Hainan, Yunnan, Sichuan",1,4,no
+2023,7,Gastroenteritis,Chlorophyllum molybdites,149,302,0,"April 6 to November 3, Guangdong, Hunan, Guangxi, Hainan, Hubei, Fujian, Anhui, Jiangsu, Sichuan, Yunnan, Zhejiang, Chongqing (2 patients in 2 incidents from Guangdong ate raw mushrooms; 4 patients in 1 incident from Hunan ate dried mushrooms collected in 2022)",1,138,no
+2023,7,Gastroenteritis,Entoloma caespitosum,1,2,0,"July 14, Yunnan",1,1,yes
+2023,7,Gastroenteritis,"Entoloma omiense, Pisolithus albusU, Retiboletus fuscusE and Lactarius vividusE",1,2,0,"August 17, Yunnan",1,1,yes
+2023,7,Gastroenteritis,Gymnopus dysodes,1,3,0,"June 14, Yunnan",1,1,yes
+2023,7,Gastroenteritis,Gymnopus sp. and Russula sp.U,1,2,0,"July 13, Yunnan",1,1,yes
+2023,7,Gastroenteritis,Lactarius laccarioides,1,10,0,"October 18, Yunnan",1,1,yes
+2023,7,Gastroenteritis,Lactarius rubrobrunneus,1,1,0,"July 2, Yunnan",1,1,yes
+2023,7,Gastroenteritis,Lanmaoa sp.,1,2,0,"June 30, Yunnan",1,1,yes
+2023,8,Gastroenteritis,Omphalotus yunnanensis nom. prov.,2,9,0,"August 20 and October 14, Yunnan",2,2,yes
+2023,8,Gastroenteritis,Pholiota lubrica,1,3,0,"November 13, Yunnan",1,1,yes
+2023,8,Gastroenteritis,Rubroboletus sinicus,1,2,0,"July 16, Yunnan",1,1,yes
+2023,8,Gastroenteritis,Russula japonica,20,49,0,"May 5 to July 22, Hunan, Hubei, Guizhou, Yunnan, Zhejiang",1,16,no
+2023,8,Gastroenteritis,Russula pseudojaponica,11,45,0,"June 6 to November 7, Guangxi, Guizhou, Jiangxi, Yunnan, Fujian, Hunan",1,6,no
+2023,8,Gastroenteritis,Scleroderma cepa,3,15,0,"June 27 to July 16, Guizhou, Yunnan",1,2,no
+2023,8,Gastroenteritis,Tricholoma olivaceum,1,2,0,"September 5, Yunnan",1,1,yes
+2023,8,Gastroenteritis,"Tricholoma olivaceum, Entoloma cf. subsinuatumG and Amanita sp.U",1,1,0,"August 21, Yunnan",1,1,yes
+2023,9,Gastroenteritis,Tricholoma stans,1,4,0,"November 1, Yunnan",1,1,yes
+2023,9,Psycho-neurological disorder,Amanita concentrica,1,1,0,"June 8, Yunnan",1,1,yes
+2023,9,Psycho-neurological disorder,Amanita subglobosa,7,33,0,"June 16 to July 2, Guizhou; August 6 to 15, Chongqing, Yunnan; September 30, Guizhou",1,4,no
+2023,9,Psycho-neurological disorder,Candolleomyces candolleanus,1,3,0,"June 19, Yunnan",1,1,yes
+2023,9,Psycho-neurological disorder,Gymnopilus dilepis,3,6,0,"May 14 to August 9, Guizhou, Yunnan",1,2,no
+2023,9,Psycho-neurological disorder,Inosperma cf. virosum,1,1,0,"September 4, Yunnan",1,1,yes
+2023,9,Psycho-neurological disorder,Inosperma sp.,2,16,0,"September 1 and 2, Yunnan",2,2,yes
+2023,10,Psycho-neurological disorder,Psilocybe papuana,1,4,0,"August 9, Yunnan",1,1,yes
+2023,10,Photosensitive dermatitis,Cordierites frondosus,2,4,0,"June 20, Yunnan",2,2,yes
+2023,10,Unclassified,Amanita pseudoprincepsE,1,1,0,"August 16, Yunnan",1,1,yes
+2023,10,Unclassified,Hygrophorus yunnanensisU and H. pseudopurpurascensU,1,2,0,"November 9, Yunnan (bought from market)",1,1,yes
+2023,10,Unclassified,Neoboletus flavidusE,1,1,0,"July 2, Yunnan",1,1,yes
+2023,10,Unclassified,Turbinellus cf. parvisporusU,1,2,0,"June 30, Yunnan",1,1,yes
+2024,6,Acute liver failure,Amanita exitialis,6,23,2,"May 2, Chongqing; May 29 to July 18, Yunnan",1,5,no
+2024,6,Acute liver failure,Amanita fuligineoides,1,1,0,"June 16, Yunnan",1,1,yes
+2024,6,Acute liver failure,Amanita subjunquillea,4,12,0,"April 29, Hebei (dried mushrooms, collected in August to September, 2023); July 9 to August 19, Chongqing, Yunnan, Hebei",1,1,yes
+2024,6,Acute liver failure,Amanita subpallidorosea,3,7,2,"March 19, Chongqing (dried mushrooms, collected in 2023); October 18 and November 10, Yunnan, Guizhou",1,1,yes
+2024,6,Acute liver failure,"Amanita subpallidorosea, A. citrinaP, Stropharia aeruginosaG, Agaricus parasubrutilescensU, and Lepiota sp.U",1,2,0,"November 7, Yunnan",1,1,yes
+2024,6,Acute liver failure,Galerina sulciceps,13,23,0,"May 2 to 9, Chongqing and Sichuan; October 16 to December 8, Sichuan, Yunnan, Hubei, Chongqing",1,8,no
+2024,6,Rhabdomyolysis,Russula subnigricans,13,33,2,"July 6 to October 20, Yunnan, Guizhou, Zhejiang, Sichuan, Fujian, Anhui, Guangxi",1,7,no
+2024,6,Rhabdomyolysis,"Russula subnigricans, Inosperma muscariumP, Russula sp.U, and Ramaria sp.U",1,3,0,"June 17, Yunnan",1,1,yes
+2024,6,Acute kidney injury,Amanita oberwinklerana,5,14,0,"May 9 to October 15, Hunan, Yunnan, Shandong, Sichuan",1,2,no
+2024,7,Gastroenteritis,Boletellus indistinctus,2,8,0,"June 25 and 26, Sichuan and Yunnan",1,1,yes
+2024,7,Gastroenteritis,Chiua virens and Sutorius eximiusG,1,1,0,"July 14, Yunnan",1,1,yes
+2024,7,Gastroenteritis,Chlorophyllum hortense,6,12,0,"June 9 to November 12, Yunnan, Sichuan, Hunan",1,4,no
+2024,8,Gastroenteritis,Entoloma omiense,20,67,0,"May 21 to September 17, Hainan, Hunan, Yunnan, Zhejiang, Sichuan, Jiangsu",1,15,no
+2024,8,Gastroenteritis,Gymnopus densilamellatus,4,26,0,"May 14 to June 25, Guizhou, Yunnan; July 19, Jilin; September 10, Yunnan",2,2,yes
+2024,8,Gastroenteritis,Gymnopus spp.,2,2,0,"June 26 to July 10, Yunnan",2,2,yes
+2024,8,Gastroenteritis,Heimioporus japonicus,1,1,0,"June 30, Yunnan",1,1,yes
+2024,8,Gastroenteritis,Hypholoma fasciculare,2,3,0,"July 3 to 4, Yunnan, Guizhou",1,1,yes
+2024,8,Gastroenteritis,Lactarius laccarioides,1,3,0,"August 1, Yunnan",1,1,yes
+2024,8,Gastroenteritis,"Lactifluus pseudoluteopus, Russula punctipesG and Lactarius sordidusU",1,2,0,"June 23, Yunnan",1,1,yes
+2024,9,Gastroenteritis,Pholiota multicingulata and Hygrophorus flavoalbusU,1,1,0,"October 1, Yunnan",1,1,yes
+2024,9,Gastroenteritis,Russula aff. japonica,40,92,0,"May 30 to October 2, Hunan, Chongqing, Yunnan, Guizhou, Zhejiang, Jiangsu",1,35,no
+2024,9,Gastroenteritis,Russula pseudojaponica and R. niveopictaU,1,3,0,"July 2, Yunnan",1,1,yes
+2024,9,Gastroenteritis,Scleroderma cepa,4,18,0,"July 5 to 14, Yunnan; October 15, Chongqing; October 22, Hebei",1,2,no
+2024,9,Gastroenteritis,"Scleroderma cepa, Omphalotus oleariusG, and Lactarius cinnamomeusE",1,2,0,"October 8, Yunnan",1,1,yes
+2024,9,Gastroenteritis,Scleroderma cepa and Termitomyces sp.E,1,2,0,"July 3, Yunnan",1,1,yes
+2024,9,Gastroenteritis,Suillellus flaviporus,1,3,0,"October 2, Yunnan",1,1,yes
+2024,9,Gastroenteritis,"Suillus huapi, Entoloma cf. sinuatumG, Lactarius akahatsuE, Russula olivaceaE, Amanita chepangianaE, Lactarius mirusU, Helvella sp.U, Agaricus purpureosquameusU, and Russula shawarensisU",1,2,0,"July 15, Yunnan",1,1,yes
+2024,10,Gastroenteritis,Tricholoma olivaceum,1,1,0,"September 9, Yunnan",1,1,yes
+2024,10,Gastroenteritis,"Tricholoma stans, Suillus pinetorumG, Pulveroboletus macrosporusG, Russula roseaE, and Lactifluus cf. vellereusU",1,9,0,"October 26, Yunnan",1,1,yes
+2024,10,Gastroenteritis,Tricholoma spp.,9,25,0,"June 20, Yunnan; October 5 to 26, Yunnan, Qinghai",2,8,no
+2024,10,Psycho-neurological disorder,"Amanita concentrica and A. virgineoidesG,P",1,1,0,"August 5, Yunnan",1,1,yes
+2024,10,Psycho-neurological disorder,"Amanita sepiacea, Boletus bainiuganE, Russula zhuzuijunE, Tricholoma qiaomianjunE, and Agaricus thiersiiU",1,1,0,"October 5, Yunnan",1,1,yes
+2024,10,Psycho-neurological disorder,Amanita parvipantherina,1,3,0,"June 22, Yunnan",1,1,yes
+2024,10,Psycho-neurological disorder,Amanita sp. (maybe A. concentrica),1,2,0,"June 20, Yunnan",1,1,yes
+2024,10,Psycho-neurological disorder,Anthracoporus nigropurpureus,9,18,0,"June 17 to July 28, Sichuan, Yunnan",1,8,no
+2024,11,Psycho-neurological disorder,Gyromitra venenata,1,2,0,"March 22 to 23, Yunnan",1,1,yes
+2024,11,Psycho-neurological disorder,Inosperma hainanense,1,11,0,"August 4, Yunnan",1,1,yes
+2024,11,Psycho-neurological disorder,Psilocybe cubensis,3,5,0,"April 19, Guangxi; July 3, Yunnan; August 5, Guizhou",1,1,yes
+2024,11,Photosensitive dermatitis,Cordierites frondosus and Auricularia sp.E,1,3,0,"Middle June, Yunnan",1,1,yes
+2024,12,Unclassified,Cortinarius sp.U,1,2,0,"October 24, Yunnan",1,1,yes
+2024,12,Unclassified,"Lactifluus pseudohygrophoroidesU, Hydnum berkeleyanumE, and Lactarius volemusE",1,8,0,"August 27, Yunnan",1,1,yes
+2024,12,Unclassified,Lepista cremeoinvolutaU,1,2,0,"October 17, Yunnan",1,1,yes
+2024,12,Unclassified,"Russula indocatillusU, Strobilomyces latirimosusU and Russula sp.U",1,2,0,"June 28, Yunnan",1,1,yes
+2024,12,Unclassified,"Scleroderma yunnanenseE, Lactarius aurantiacusE, Russula spp.U, Lactarius sp.U, and Suillus sp.U",1,1,0,"September 12, Yunnan",1,1,yes
+2024,12,Unclassified,Sutorius sp.U and Tylopilus pseudoballouiE,1,1,0,"June 1, Yunnan",1,1,yes
+2024,12,Unclassified,Thelephora ganbajunE,1,10,0,"August 25, Yunnan",1,1,yes
+2024,12,Unclassified,Tricholoma terreumE,3,14,0,"July 15 to October 22, Yunnan",3,3,yes
+2024,12,Unclassified,Macrolepiota dolichaulaE,1,2,0,"June 24, Yunnan (1 student ate raw mushroom)",1,1,yes
+2025,8,Acute liver failure,Amanita exitialis,5,8,3,"March 8 to 25, Guangdong; May 16 and June 4, Yunnan (1 Burmese died)",2,4,no
+2025,8,Acute liver failure,"Amanita exitialis, Collybiopsis sp.U, Gyrodon sp.U, Tylopilus sp.U, Xerocomus uttarakhandaeU",1,3,0,"June 9, Yunnan",1,1,yes
+2025,8,Acute liver failure,"Amanita molliuscula, A. pallidoroseaALF, A. citrinaP",1,1,0,"October 1, Yunnan",1,1,yes
+2025,8,Acute liver failure,Amanita subjunquillea,5,18,0,"April 19, Hebei (dried mushrooms, collected in 2024); July 4 and 17, Yunnan; August 18, Guizhou",2,3,no
+2025,9,Acute liver failure,Amanita subpallidorosea,3,9,1,"October 6 to November 12, Yunnan, Guizhou",1,2,no
+2025,9,Acute liver failure,Galerina sulciceps,14,38,3,"May 21 and July 1, Yunnan; October 25 to November 21, Sichuan, Guizhou, Yunnan, Chongqing",3,11,no
+2025,9,Rhabdomyolysis,Russula subnigricans,9,28,2,"June 30 to September 23, Yunnan, Zhejiang, Guizhou, Hunan, Anhui",1,5,no
+2025,9,Rhabdomyolysis,"Russula subnigricans, Cantharellus applanatusE, Oudemansiella submucidaE, R. nigrocarpaU, Lactocollybia epiaU",1,2,0,"August 10, Yunnan",1,1,yes
+2025,10,Acute kidney injury,Amanita neoovoidea,2,3,0,"July 8 and 10, Sichuan, Yunnan",1,1,yes
+2025,10,Acute kidney injury,Amanita pseudoporphyria,5,16,0,"June 1 to July 6, Guangxi, Yunnan",1,4,no
+2025,10,Gastroenteritis,Amanita sp.,1,1,0,"July 9, Yunnan",1,1,yes
+2025,10,Gastroenteritis,"Baorangia major, Boletus bainiuganE, may mixed with Russula subnigricansR",1,1,0,"June 10, Yunnan",1,1,yes
+2025,10,Gastroenteritis,Baorangia sp.,1,7,0,"June 8, Yunnan",1,1,yes
+2025,11,Gastroenteritis,Collybiopsis yunnanensis,1,1,0,"June 11, Yunnan (1 primary school student ate raw mushroom)",1,1,yes
+2025,11,Gastroenteritis,"Entoloma cf. subsinuatum, Amanita yuanianaE, Leucoagaricus centricastaneusU",1,3,0,"July 9, Yunnan",1,1,yes
+2025,11,Gastroenteritis,Entoloma omiense,16,39,0,"June 27 to September 15, Guangxi, Guizhou, Hunan, Yunnan, Chongqing, Sichuan",1,11,no
+2025,12,Gastroenteritis,Lacrymaria lacrymabunda,1,1,0,"September 27, Yunnan",1,1,yes
+2025,12,Gastroenteritis,"Lactarius cf. alpinihirtipes, Laccaria aurantiaE",1,2,0,"July 14, Yunnan",1,1,yes
+2025,12,Gastroenteritis,Lactifluus pseudoluteopus,2,8,0,"June 28 and September 6, Yunnan",2,2,yes
+2025,12,Gastroenteritis,Lactifluus sp.,1,1,0,"August 1, Yunnan",1,1,yes
+2025,13,Gastroenteritis,Neoboletus venenatus,4,18,0,"August 16 to 23, Sichuan, Yunnan; November 5, Shandong (dried boletes, bought from Yunnan market)",1,2,no
+2025,13,Gastroenteritis,Omphalotus guepiniformis,3,8,0,"August 27 and September 18, Yunnan; November 12,Guangxi",2,2,yes
+2025,13,Gastroenteritis,Omphalotus olearius,2,12,0,"October 8 and 18, Guizhou, Yunnan",1,1,yes
+2025,13,Gastroenteritis,"Omphalotus olearius, Amanita chepangianaE",1,1,0,"September 3, Yunnan",1,1,yes
+2025,13,Gastroenteritis,Omphalotus sp.,1,2,0,"November 21, Yunnan",1,1,yes
+2025,13,Gastroenteritis,"Omphalotus sp., Russula delicaE, R. cf. parvisaxoidesU",1,2,0,"July 10, Yunnan",1,1,yes
+2025,13,Gastroenteritis,"Russula flavescens, R. cyanoxanthaE, R. roseaE, R. clavulusU, Russula sp.U",1,3,0,"July 13, Yunnan",1,1,yes
+2025,13,Gastroenteritis,"Russula flavescens, Boletus bainiuganE, Laccaria vinaceoavellaneaE",1,2,0,"July 23, Yunnan",1,1,yes
+2025,13,Gastroenteritis,"Russula flavescens, Laccaria laccataE, Rugiboletus extremiorientalisE, Tylopilus ballouiU",1,2,0,"July 24, Yunnan",1,1,yes
+2025,13,Gastroenteritis,Russula aff. japonica,41,100,0,"May 23 to October 19, Hunan, Guangxi, Yunnan, Chongqing, Guizhou, Sichuan,",1,36,no
+2025,14,Gastroenteritis,Russula spp.,5,17,0,"June 1 to October 21, Guizhou, Yunnan, Shandong, Guangdong",1,2,no
+2025,14,Gastroenteritis,Scleroderma cepa,4,10,0,"June 9 and July 14, Guizhou; August 12 and 24, Yunnan",2,2,yes
+2025,14,Gastroenteritis,Scleroderma spp.,4,22,0,"April 23, Yunnan; May 26, Guangxi; August 4 and 9, Yunnan, Zhejiang",2,2,yes
+2025,14,Gastroenteritis,Suillus pinetorum,1,1,0,"August 26, Yunnan",1,1,yes
+2025,14,Gastroenteritis,"Tricholoma highlandens, Tricholoma terreumE",1,3,0,"September 10, Yunnan",1,1,yes
+2025,14,Gastroenteritis,"Tricholoma olivaceum, T. muscarioidesG, T. qiaomianjunE",1,2,0,"October 20, Yunnan",1,1,yes
+2025,14,Gastroenteritis,Tricholoma sinopardinum,2,8,0,"August 17, Qinghai; October 15, Yunnan",1,1,yes
+2025,14,Gastroenteritis,"Tricholoma ustale, Gymnopilus penetransP, Tricholoma terreumE, Tricholoma sp.U, Rhodocollybia variabilicolorU, Russula sp.U",1,5,0,"November 12, Yunnan",1,1,yes
+2025,14,Gastroenteritis,Tylopilus neofelleus,1,1,0,"June 11, Yunnan",1,1,yes
+2025,15,Psycho-neurological disorder,Amanita flavopantherina,3,5,0,"July 6 to August 4 , Yunnan, Xizang, Sichuan",1,1,yes
+2025,15,Psycho-neurological disorder,"Amanita sychnopyramis f. subannulata, Megacollybia clitocyboideaG, Russula sp.U, Agaricus sp.U",1,4,0,"July 22, Yunnan",1,1,yes
+2025,15,Psycho-neurological disorder,Collybia phyllophila,1,1,0,"November 7, Yunnan",1,1,yes
+2025,16,Psycho-neurological disorder,Inosperma aff. gregarium,1,3,0,"July 11, Yunnan",1,1,yes
+2025,16,Psycho-neurological disorder,Inosperma hainanense,2,3,0,"June 22, Guangdong; August 25, Yunnan",1,1,yes
+2025,16,Psycho-neurological disorder,Inosperma zonativeliferum,2,7,0,"August 2 and 16, Yunnan, Guangdong",1,1,yes
+2025,16,Psycho-neurological disorder,Inosperma spp.,9,28,0,"May 26 to 29, Guangxi; July 30 to23, Yunnan",1,8,no
+2025,16,Psycho-neurological disorder,Lanmaoa asiatica,2,2,0,"May 28, Yunnan; June 29, Hubei (bought from Yunnan)",1,1,yes
+2025,17,Unclassified,Amanita caojizongE,1,3,0,"June 6, Yunnan",1,1,yes
+2025,17,Unclassified,"Amanita caojizongE, Heimioporus gaojiaocongG, Suillus pinetorumG, Boletus bainiuganE, Amanita javanicaE, Laccaria vinaceoavellaneaE, Russula pseudocompactaE, Ramaria vinosimaculansU, Russula yanheensisU, Phylloporus dimorphusU",1,1,0,"June 28, Yunnan",1,1,yes
+2025,17,Unclassified,"Amanita lanigeraU, Russula phlogineaU",1,4,0,"August 6, Yunnan",1,1,yes
+2025,17,Unclassified,Amanita rubroflavaE,1,1,0,"August 5, Yunnan",1,1,yes
+2025,17,Unclassified,Butyriboletus roseoflavusE,1,1,0,"July 4, Yunnan",1,1,yes
+2025,17,Unclassified,Laccaria montanaE,1,2,0,"July 13, Yunnan",1,1,yes
+2025,17,Unclassified,"Laccaria sp.E, Russula huotanjunE, R. cf. olivaceaE, R. cyanoxanthaE",1,1,0,"July 10, Yunnan",1,1,yes
+2025,17,Unclassified,Lactarius deliciosusE,1,7,0,"November 25, Yunnan",1,1,yes
+2025,17,Unclassified,"Lentinus squarrosulusE,M",1,3,0,"July 18, Yunnan",1,1,yes
+2025,17,Unclassified,Phlegmacium flavescentipesU,1,1,0,"June 28, Yunnan",1,1,yes
+2025,17,Unclassified,Retiboletus fuscusE,1,2,0,"July 26, Yunnan",1,1,yes
+2025,18,Unclassified,Russula zonatusU,1,1,0,"July 13, Yunnan",1,1,yes
+2025,18,Unclassified,"Sarcodon imbricatusE, Lentinula edodesE",1,3,0,"July 26, Yunnan",1,1,yes
+2025,18,Unclassified,Scleroderma yunnanenseE,1,2,0,"July 17, Yunnan",1,1,yes
+2025,18,Unclassified,"Termitomyces fuliginosusE, Boletus bainiuganE, Lactarius hatsudakeE, Rugiboletus extremiorientalisE",1,1,0,"July 9, Yunnan",1,1,yes

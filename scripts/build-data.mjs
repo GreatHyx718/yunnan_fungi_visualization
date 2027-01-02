@@ -131,10 +131,104 @@ const cdc = {
   })),
 };
 
+// ---------- Yunnan rows of the CDC species tables, 2020–2025 (chapter 8, 改版方案 第 8 章) ----------
+// yunnan_rows: every row of the yearly species tables (supplement S1) whose distribution names
+// Yunnan. yunnan_species: the 101 species that poisoned someone in Yunnan (no E/U mark), with the
+// years and the number of records on the site. Both were checked by hand against cdc/pdfs/.
+/** CSV with quoted fields (the distribution and species cells contain commas). */
+const table = (p) => {
+  const rows = [];
+  let row = [];
+  let f = "";
+  let q = false;
+  const t = read(p).replace(/^\uFEFF/, ""); // these files start with a byte-order mark
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (q) {
+      if (ch === '"' && t[i + 1] === '"') (f += '"'), i++;
+      else if (ch === '"') q = false;
+      else f += ch;
+    } else if (ch === '"') q = true;
+    else if (ch === ",") row.push(f), (f = "");
+    else if (ch === "\n") row.push(f), rows.push(row), (row = []), (f = "");
+    else if (ch !== "\r") f += ch;
+  }
+  if (f || row.length) row.push(f), rows.push(row);
+  const [head, ...body] = rows.filter((r) => r.some((c) => c.trim()));
+  return body.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+};
+// "Russula subnigricans, Cantharellus applanatusE, R. nigrocarpaU" -> names with their marks.
+// Marks follow the name without a space (E edible, U unclassified, G/M/P/R other notes, several
+// separated by commas: "Macrolepiota proceraE,M,G"); "R." repeats the genus of the name before.
+const cellNames = (cell) => {
+  let genus = "";
+  return cell
+    .replace(/may mixed with/g, ",")
+    .split(/,\s*|\s+and\s+/)
+    .map((t) => t.trim())
+    .filter((t) => t && !/^[A-Z]$/.test(t))
+    .map((t) => {
+      const m = t.match(/^(.*[a-z.)])([A-Z]+)$/);
+      let name = m ? m[1] : t;
+      const marks = m ? m[2] : "";
+      const abbr = name.match(/^([A-Z])\.\s+(.+)$/);
+      if (abbr && genus.startsWith(abbr[1])) name = `${genus} ${abbr[2]}`;
+      else genus = name.split(" ")[0];
+      return { name, marks };
+    });
+};
+const yunnanRows = table("data/cdc/yunnan_rows_2020_2025.csv").map((r) => ({
+  year: +r.year,
+  deaths: +r.deaths,
+  names: cellNames(r.species_cell),
+}));
+const onSite = new Set(records.map((r) => r.sp).filter(Boolean));
+cdc.yunnanSpecies = table("data/cdc/yunnan_species_2020_2025.csv").map((r) => {
+  const names = new Set([r.species_gbif_name, ...r.names_in_cdc.split("; ")]);
+  const rows = yunnanRows.filter((row) => row.names.some((n) => names.has(n.name) && !/[EU]/.test(n.marks)));
+  return {
+    sp: r.species_gbif_name,
+    years: r.years_with_yunnan_poisoning.split(" ").map(Number),
+    rec: +r.records_on_site,
+    // named in a table row that reported deaths (the row may cover other provinces too)
+    deaths: rows.some((row) => row.deaths > 0),
+  };
+});
+// species on the site that a Yunnan row names with an E (listed as edible) or U (unclassified) mark
+cdc.yunnanNamedEdible = yunnanRows.flatMap((row) =>
+  row.names
+    .filter((n) => onSite.has(n.name) && /[EU]/.test(n.marks))
+    .map((n) => ({ sp: n.name, year: row.year, mark: n.marks.includes("E") ? "E" : "U" })),
+);
+
+// Chapter 7: what the two references say about each species on the site. Wu 2019 Table 1 lists the
+// Chinese macrofungi that are edible, medicinal or poisonous; only its E and P marks were parsed, so
+// a listed species with neither is medicinal (M). Zhang 2021 Table 2 lists the species sold in
+// Yunnan's wild-mushroom markets: E, P, M, or U (edibility unconfirmed; N, new to China, is not a
+// use, so a species with only N counts as U). A species matches by its GBIF name or a two-word GBIF
+// synonym; Wu's varieties and forms are left out, so a variety's marks don't pass to its species.
+const litMarks = new Map();
+const addMarks = (name, marks) => litMarks.set(name, new Set([...(litMarks.get(name) || []), ...marks]));
+JSON.parse(read("data/edible/reference_tables/wu2019_table1_parsed.json"))
+  .filter((e) => !e.infra)
+  .forEach((e) => addMarks(`${e.genus} ${e.epithet}`, e.E || e.P ? [e.E && "E", e.P && "P"].filter(Boolean) : ["M"]));
+JSON.parse(read("data/edible/reference_tables/zhang2021_table2_parsed.json")).forEach((e) => {
+  const marks = e.status.filter((m) => m !== "N");
+  addMarks(e.species, marks.length ? marks : ["U"]);
+});
+const synonyms = JSON.parse(read("data/edible/reference_tables/gbif_synonyms_by_speciesKey.json"));
+const speciesKey = new Map(main.filter((r) => r.species && r.speciesKey).map((r) => [r.species, String(r.speciesKey)]));
+const lit = {};
+new Set(records.map((r) => r.sp).filter(Boolean)).forEach((sp) => {
+  const names = [sp, ...(synonyms[speciesKey.get(sp)] || []).filter((n) => n.trim().split(/\s+/).length === 2)];
+  const marks = new Set(names.flatMap((n) => [...(litMarks.get(n.trim()) || [])]));
+  if (marks.size) lit[sp] = [..."EPMU"].filter((m) => marks.has(m)).join("");
+});
+console.log("species with marks in the references", Object.keys(lit).length);
 fs.mkdirSync("src/data", { recursive: true });
 fs.writeFileSync(
   "src/data/app-data.json",
-  JSON.stringify({ records, counties: countyList, top5, cdc }),
+  JSON.stringify({ records, counties: countyList, top5, cdc, lit }),
 );
 fs.copyFileSync(
   "data/geography/yunnan_prefectures.geojson",

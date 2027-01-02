@@ -5,6 +5,8 @@ export const records = data.records;
 export const counties = data.counties;
 export const top5 = data.top5;
 export const cdc = data.cdc;
+// species -> marks in Wu 2019 and Zhang 2021 (E edible, P poisonous, M medicinal, U unconfirmed)
+export const lit = data.lit;
 export { prefectures };
 
 export const C = {

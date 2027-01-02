@@ -2,7 +2,7 @@ import { useMemo, useRef } from "react";
 import { scaleLinear, scaleSqrt } from "d3-scale";
 import { INK, MONTH_ABBR, SEM, SHARE_RAMP, fmt, records } from "../../utils/theme.js";
 import { useTip } from "../../utils/ui.jsx";
-import { FILL, Mark, ROUGH, RoughPaths, STROKE, SemLegend, gen, hatchedRectPaths, toPaths } from "../../utils/sketch.jsx";
+import { FILL, InkLoop, Mark, ROUGH, RoughPaths, STROKE, SemLegend, gen, hatchedRectPaths, loopPaths, toPaths } from "../../utils/sketch.jsx";
 import DataNote from "../notebook/DataNote.jsx";
 import useInView from "../notebook/useInView.js";
 import useNarrow from "../notebook/useNarrow.js";
@@ -74,6 +74,7 @@ function MonthChart({ d, on, tip, compact }) {
   const barW = bw * 0.72;
   const base = y(0);
   const aug = months[7];
+  const PEAK_RX = compact ? 34 : 40;
 
   const sk = useMemo(() => {
     const grid = y
@@ -122,7 +123,9 @@ function MonthChart({ d, on, tip, compact }) {
         { roughness: 0.9, bowing: 0.5, stroke: STROKE, strokeWidth: 1.4, seed: 401 },
       ),
     );
-    return { grid, baseline, bars, bracket, by, mid };
+    // pen loop round the August total (the peak); it dips just over the top of the bar
+    const peakLoop = loopPaths(barX(7) + barW / 2, y(aug.total) - 14, PEAK_RX, 22, { tilt: -6, seed: 411, strokeWidth: 1.6 });
+    return { grid, baseline, bars, bracket, by, mid, peakLoop };
   }, [months, compact]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
@@ -168,8 +171,9 @@ function MonthChart({ d, on, tip, compact }) {
       })}
       <RoughPaths paths={sk.baseline} stroke={INK} />
 
-      {/* direct label on the peak */}
-      <text x={barX(7) + barW + 8} y={y(aug.total) + 6} className={`t-note sk-reveal${on ? " on" : ""}`}>
+      {/* the peak: its total circled in pen, with a direct label */}
+      <InkLoop paths={sk.peakLoop} on={on} delay={250} />
+      <text x={barX(7) + barW / 2 + PEAK_RX + 8} y={y(aug.total) - 8} className={`t-note sk-reveal${on ? " on" : ""}`}>
         the peak
       </text>
 
@@ -308,7 +312,7 @@ function YearGrid({ d, on, tip, compact }) {
   return (
     <svg viewBox={`0 0 ${W2} ${H2}`} className={`nb-sketch${compact ? " is-compact" : ""}`} role="img" aria-label="Share of each year's records by month, 2010 to 2026">
       <text x={2} y={34} className="t-title">
-        Every year, the same season
+        Each year&rsquo;s records by month
       </text>
       <text x={2} y={66} className="t-sub">
         {compact ? "each row is one year" : "each row is one year; dot size and colour show the month's share of that year's records"}

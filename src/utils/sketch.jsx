@@ -134,6 +134,98 @@ export function roughArrowPaths(from, to, { bend = 0.18, seed = 1, head = 10, st
   return [...line, ...heads];
 }
 
+// ---------- Pen loops: the reader's circles on a chart (改版方案 2.8) ----------
+/**
+ * Hand-drawn pen loop centred on (cx, cy) with radii rx, ry: one wobbly stroke that starts a
+ * little inside and ends a little past its start, the way a pen circles something. `n` is the
+ * shape: 2 is an ellipse, higher values hug a rectangle (keep it near 2–2.6: a loop that grazes
+ * the corners of what it circles looks drawn; one that hugs a box looks like a frame). `tilt`
+ * turns the loop by that many degrees (negative: the right side goes up).
+ */
+export function loopPaths(cx, cy, rx, ry, { n = 2, tilt = 0, seed = 1, strokeWidth = 1.5 } = {}) {
+  let s = (seed * 7919) % 2147483647 || 1;
+  const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const e = 2 / n;
+  const start = -2.25 + rand() * 0.3; // upper left
+  // the stroke drifts outwards by `drift` units along its length, so its two ends pass each other
+  const drift = Math.min(8, 0.05 * (rx + ry));
+  const [tc, ts] = [Math.cos((tilt * Math.PI) / 180), Math.sin((tilt * Math.PI) / 180)];
+  const at = (a, d = 0) => {
+    const c = Math.cos(a);
+    const sn = Math.sin(a);
+    const x = (rx + d) * Math.sign(c) * Math.abs(c) ** e;
+    const y = (ry + d) * Math.sign(sn) * Math.abs(sn) ** e;
+    return [cx + x * tc - y * ts, cy + x * ts + y * tc];
+  };
+  // angles over 1.2 turns with their arc length, so the stroke can end a set length past its
+  // start (8% of the way round, at most 36 units: on a long flat loop a share of the turn would
+  // leave a long double line)
+  const N = 360;
+  const angles = [];
+  const lens = [0];
+  let prev = at(start);
+  for (let i = 0; i <= N * 1.2; i++) {
+    const a = start + (Math.PI * 2 * i) / N;
+    const p = at(a);
+    if (i) lens.push(lens[i - 1] + Math.hypot(p[0] - prev[0], p[1] - prev[1]));
+    angles.push(a);
+    prev = p;
+  }
+  const total = lens[N] + Math.min(0.08 * lens[N], 36);
+  // points spaced evenly along the stroke
+  const steps = 56;
+  const pts = [];
+  let j = 0;
+  for (let i = 0; i <= steps; i++) {
+    const target = (total * i) / steps;
+    while (j < lens.length - 2 && lens[j + 1] < target) j++;
+    const f = (target - lens[j]) / (lens[j + 1] - lens[j] || 1);
+    pts.push(at(angles[j] + (angles[j + 1] - angles[j]) * f, (i / steps - 0.5) * drift + (rand() - 0.5) * 0.6));
+  }
+  return toPaths(gen.curve(pts, { roughness: 0.45, bowing: 0.3, stroke: STROKE, strokeWidth, disableMultiStroke: true, seed }));
+}
+/** loopPaths() around a box (x, y, w, h): the loop passes `pad` outside the box corners. */
+export function loopAround(x, y, w, h, { pad = 6, n = 2, ...opts } = {}) {
+  const k = 2 ** (1 / n); // a shape through the corners is this much larger than the box
+  return loopPaths(x + w / 2, y + h / 2, (w / 2) * k + pad, (h / 2) * k + pad, { n, ...opts });
+}
+/** A loop from loopPaths(), written on like a pen stroke when `on` turns true (CSS .sk-loop). */
+export function InkLoop({ paths, on, color = INK, delay = 0, className = "" }) {
+  return (
+    <g className={`sk-loop${on ? " on" : ""}${className ? ` ${className}` : ""}`} style={{ "--ld": `${delay}ms` }} aria-hidden="true">
+      {paths.map((p, i) => (
+        <path key={i} d={p.d} pathLength={1} fill="none" stroke={color} strokeWidth={p.strokeWidth} strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+    </g>
+  );
+}
+
+// ---------- Pen dots ----------
+/**
+ * A few hand-drawn pen dots of radius `r` (a wobbly outline around a solid fill), drawn once and
+ * reused with <use> for many points. Give each point a small random turn and size, so no two
+ * neighbours look the same. Colours come from CSS `color` (see PenDotDefs).
+ */
+export function penDotShapes(r, { count = 8, seed = 61 } = {}) {
+  return Array.from({ length: count }, (_, i) =>
+    toPaths(gen.circle(0, 0, r * 2, { roughness: 0.55, bowing: 0.8, disableMultiStroke: true, fill: FILL, fillStyle: "solid", stroke: STROKE, strokeWidth: 0.7, seed: seed + i * 5 })),
+  );
+}
+/** <defs> entries `${id}-dot0` … for penDotShapes(); fill and outline use currentColor. */
+export function PenDotDefs({ id, shapes }) {
+  return (
+    <defs>
+      {shapes.map((paths, i) => (
+        <g key={i} id={`${id}-dot${i}`}>
+          {paths.map((p, j) => (
+            <path key={j} d={p.d} fill={p.solid ? "currentColor" : "none"} stroke={p.solid ? "none" : "currentColor"} strokeWidth={p.strokeWidth} strokeLinejoin="round" />
+          ))}
+        </g>
+      ))}
+    </defs>
+  );
+}
+
 export const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 

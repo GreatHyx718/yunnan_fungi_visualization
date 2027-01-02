@@ -15,8 +15,8 @@ import MonthBars from "./components/sections/MonthBars.jsx";
 import Treemaps from "./components/sections/Treemaps.jsx";
 import EdibleSpread from "./components/sections/EdibleSpread.jsx";
 import SeasonPath from "./components/sections/SeasonPath.jsx";
-import Amanita from "./components/sections/Amanita.jsx";
-import Poison from "./components/sections/Poison.jsx";
+import PoisonSpecies from "./components/sections/PoisonSpecies.jsx";
+import PoisonCases from "./components/sections/PoisonCases.jsx";
 import useInView from "./components/notebook/useInView.js";
 
 // Blur band over the cover/storyboard seam: no blur at the top of the page, full blur after
@@ -127,9 +127,9 @@ export default function App() {
         <Storyboard src={storyboard6} n={6} fade />
         <SeasonPath />
         <Storyboard src={storyboard7} n={7} fade />
-        <Amanita />
+        <PoisonSpecies />
         <Storyboard src={storyboard8} n={8} />
-        <Poison />
+        <PoisonCases />
         <div className="seam-blur seam-blur--static" aria-hidden="true" />
       </main>
       <Footer />

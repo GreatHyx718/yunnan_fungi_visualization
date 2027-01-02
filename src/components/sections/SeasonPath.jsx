@@ -364,8 +364,8 @@ export default function SeasonPath() {
   return (
     <section id="hotspots" className="nb-page nb-a">
       <header className="nb-a__head">
-        <p className="nb-kicker">Where to go each month</p>
-        <h2>The mushroom season moves up the mountains</h2>
+        <p className="nb-kicker">Observations by month and location</p>
+        <h2>The busiest county and the median height of the records, month by month</h2>
       </header>
       <NotesColumn notes={notes} readingLine={0.3} gapAbove="2.2rem" renderChart={(active, { still }) => <SeasonChart active={active} still={still} data={data} tip={tip} />} />
     </section>

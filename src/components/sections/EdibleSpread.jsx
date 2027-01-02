@@ -933,8 +933,8 @@ export default function EdibleSpread() {
   return (
     <section id="cards" className="nb-page c5" style={{ "--c5-hl": HL }}>
       <header className="nb-a__head c5-head">
-        <p className="nb-kicker">What Jun found each month</p>
-        <h2>Boletes come first from June to September</h2>
+        <p className="nb-kicker">Edible families by month</p>
+        <h2>The five edible families with the most records in each month</h2>
         <p className="c5-lede">
           Each page of Jun&rsquo;s notebook is one month: the five edible families with the most records, with a sketch of the species she found most.{" "}
           {narrow ? "Tap or swipe a card for the next family, or tap a sketch." : "Scroll to turn the month. Click, drag or scroll the card for the next family, or click a sketch or a tab."}

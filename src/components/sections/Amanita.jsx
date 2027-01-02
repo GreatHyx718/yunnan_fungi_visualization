@@ -7,8 +7,8 @@ import "../../styles/storyLayout.css";
 
 const pathGen = geoPath(projection);
 
-// Poisonous species from CDC with their edibility status
-const TOXIC_SPECIES = {
+// Poisonous species from CDC with their edibility status (also used by PoisonSpecies.jsx, chapter 7)
+export const TOXIC_SPECIES = {
   // Poisonous (not edible)
   "Amanita pseudoporphyria": { type: "poisonous", clinical: "Acute renal failure" },
   "Amanita subglobosa": { type: "poisonous", clinical: "Psycho" },
