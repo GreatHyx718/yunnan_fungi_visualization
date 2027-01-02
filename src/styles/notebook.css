@@ -869,6 +869,174 @@ body {
     font-size: 21px;
   }
 }
+/* ---------- chapter 4: mushroom calendar (FamilyCalendar.jsx, 版式 A) ----------
+   Wider than the other 版式 A chapters, with the notes on the right. The sheet is an SVG in sheet
+   units (812 x 690, with its tapes); it leaves the same top and bottom margin as the chapter 2 map
+   (--c4-w), and the page is only as wide as sheet + gap + notes, so the notes sit next to the sheet
+   and the heading lines up with it. */
+.c4 {
+  --c4-w: calc((100vh - 12rem) * 812 / 690);
+}
+.c4 .nb-a__head,
+.c4 .nb-stage {
+  max-width: min(calc(80rem + 2 * var(--page-pad)), calc(var(--c4-w) + 3rem + 19rem + 2 * var(--page-pad)));
+}
+/* the heading is as narrow as the stage, so the title may wrap: keep the lines even */
+.c4 .nb-a__head h2 {
+  margin-bottom: 0.3rem;
+  text-wrap: balance;
+}
+.c4 .nb-stage--column {
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 19rem);
+  column-gap: 3rem;
+}
+/* positioned: rough-notation places the highlight relative to this paragraph */
+.c4-lede {
+  position: relative;
+  max-width: 48rem;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--ink-pencil);
+}
+.c4-cal {
+  width: min(100%, var(--c4-w));
+  margin: 0;
+}
+.c4-sheet {
+  position: relative;
+  container-type: inline-size;
+  transform: rotate(-0.7deg);
+}
+.c4-sheet__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.c4-sheet text {
+  font-family: var(--font-hand);
+  fill: var(--ink-pencil);
+}
+.c4 .c4-t-fam {
+  font-size: 25px;
+}
+.c4 .c4-t-common {
+  font-size: 17px;
+  fill: var(--text-3);
+}
+.c4 .c4-t-todraw {
+  font-size: 13px;
+  fill: #a49b8a;
+}
+.c4 .c4-t-mon {
+  font-size: 25px;
+  fill: var(--text-3);
+  transition:
+    fill 0.4s ease,
+    font-size 0.4s ease;
+}
+.c4 .c4-t-mon.is-on {
+  font-size: 29px;
+  fill: var(--ink-pencil);
+}
+/* the clear tape over the current month */
+.c4-hl {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.c4-hl.on {
+  opacity: 0.8;
+}
+/* the dots come in month by month the first time the sheet is in view */
+.c4-cell {
+  opacity: 0;
+  transition: opacity 0.5s ease var(--d, 0ms);
+}
+.c4-cal.is-in .c4-cell {
+  opacity: 1;
+}
+/* paper tape on two corners (W1028 #14), in sheet-width shares */
+.c4-tape {
+  position: absolute;
+  width: 14.5%;
+  height: auto;
+  opacity: 0.93;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.12));
+  pointer-events: none;
+}
+.c4-tape--a {
+  top: -2%;
+  right: -4%;
+  transform: rotate(38deg);
+}
+.c4-tape--b {
+  bottom: 1%;
+  left: -4%;
+  transform: rotate(32deg);
+}
+/* phones: the sheet full width, bigger names, no English names (they would be too small) */
+.c4 .c4-cal.is-still {
+  width: 100%;
+}
+.c4-cal.is-still .c4-t-fam {
+  font-size: 30px;
+}
+.c4-cal.is-still .c4-t-mon {
+  font-size: 30px;
+}
+/* the key: on the sheet, in sheet units (--su = one unit of the 812-wide sheet) */
+.c4-key {
+  --su: calc(100cqw / 812);
+  position: absolute;
+  top: calc(var(--ky) * var(--su));
+  left: calc(58 * var(--su));
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--su));
+  font-family: var(--font-hand);
+  font-size: calc(15 * var(--su));
+  line-height: 1;
+  color: #5d574d;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+.c4-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(5 * var(--su));
+}
+.c4-key svg {
+  width: calc(var(--s) * var(--su));
+  height: calc(var(--s) * var(--su));
+  overflow: visible;
+}
+.c4-key__none {
+  width: calc(3.2 * var(--su));
+  height: calc(3.2 * var(--su));
+  border-radius: 50%;
+  background: #b5ad9f;
+}
+/* phones: under the sheet, at page text size, wrapping; the symbols keep the sheet's scale
+   (the figure is the container here, and it is as wide as the sheet) */
+.c4-cal.is-still {
+  container-type: inline-size;
+}
+.c4-cal.is-still .c4-key > span {
+  gap: 0.35rem;
+}
+.c4-cal.is-still .c4-key {
+  position: static;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+  white-space: normal;
+  transform: none;
+}
+
 /* ---------- chapter 5: notebook spread, one month per page (EdibleSpread.jsx) ----------
    Album H0046-01 #39 mirrored into a spread (A3), sketches on torn paper (B1: W1112-2 #2,
    W1028 #24, W1112-2 #7), tape (B3), clip (B4: H0046-05 #16), month tabs (B5: H0046-01 #23) and
@@ -2400,10 +2568,12 @@ body {
 /* ---------- chapter 7: poisonous species (PoisonSpecies.jsx, 版式 E) ----------
    Screens 1 and 3 pin on a canvas like chapter 8's screens; screen 2 is chapter 2's map and
    notes column (版式 A classes). */
-/* screen 1: 1 dot = 1 species, sorted as you scroll (the dots are moved by script, not CSS) */
+/* screen 1: 1 dot = 1 species, sorted as you scroll (the dots are moved by script, not CSS).
+   The content is about 600 units tall; --ch leaves about 100 units above and below it, the same
+   margin as chapter 4's sheet. */
 .c7-s1 {
   --cw: 1320;
-  --ch: 760;
+  --ch: 800;
 }
 .c7-sort {
   position: relative;
@@ -2481,18 +2651,23 @@ body {
 .c7-sort__et.on.is-past {
   opacity: 0.3;
 }
-/* the notes take the place of the cloud once the dots have left it, one at a time */
+/* the notes take the place of the cloud once the dots have left it, one at a time. Chart, notes
+   and every note share one grid cell, so the tallest note (the last, with its data note) counts in
+   the screen's height and the canvas centres all of it. */
+.c7-sort:not(.is-still),
+.c7-sort:not(.is-still) .c7-sort__notes {
+  display: grid;
+}
+.c7-sort:not(.is-still) > *,
+.c7-sort:not(.is-still) .c7-sort__note {
+  grid-area: 1 / 1;
+  align-self: start;
+}
 .c7-sort__notes {
-  position: absolute;
-  top: 0;
-  left: 0;
+  justify-self: start;
   width: calc(300 * var(--u));
 }
 .c7-sort__note {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
   opacity: 0;
   transform: translateY(calc(10 * var(--u)));
   transition:
@@ -2690,7 +2865,10 @@ body {
   .c8 .c8-t-dead,
   .c8-bar,
   .c8-bracket,
-  .c8-row--item {
+  .c8-row--item,
+  .c4-t-mon,
+  .c4-hl,
+  .c4-cell {
     transition: none;
   }
   .c5-mcard__in,

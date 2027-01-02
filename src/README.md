@@ -14,7 +14,8 @@ src/
 │   │   ├── Sunburst.jsx       # 01. 分类层级旭日图
 │   │   ├── BubbleMap.jsx      # 02. 州市县气泡地图
 │   │   ├── MonthBars.jsx      # 03. 月份堆叠条形图
-│   │   ├── Treemaps.jsx       # 04. 6-9 月矩形树图（每月一张）
+│   │   ├── FamilyCalendar.jsx # 04. 出菇日历：10 个科 × 6–10 月，方格纸上的比例圆点，右侧逐月笔记
+│   │   ├── Treemaps.jsx       # 旧版第 4 章 6-9 月矩形树图，页面已不用
 │   │   ├── EdibleSpread.jsx   # 05–06. 每月 top5 可食科：笔记本跨页（左页写生、右页档案卡）
 │   │   ├── SeasonPath.jsx     # 07. 菌季路线：逐月点密度地图与海拔条
 │   │   ├── Amanita.jsx        # 旧版有毒物种（粒子分流、气泡地图、热力图），页面已不用；TOXIC_SPECIES 给第 7 章用
